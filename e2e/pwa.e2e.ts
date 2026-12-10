@@ -29,7 +29,7 @@ test("service worker, manifest and offline reading from the cache", async ({ pag
   const manifest = await page.request.get("/manifest.webmanifest");
   expect(manifest.ok()).toBe(true);
   expect(await manifest.json()).toMatchObject({
-    name: "Silo",
+    name: "Marshmail",
     display: "standalone",
     start_url: "/",
   });
@@ -58,7 +58,7 @@ test("service worker, manifest and offline reading from the cache", async ({ pag
   await page.goBack();
   await expect(rowOf(page, subject)).toBeVisible();
   const cached = await page.evaluate(async () => {
-    const cache = await caches.open("silo-api-v1");
+    const cache = await caches.open("marshmail-api-v1");
     return (await cache.keys()).map((r) => new URL(r.url).pathname);
   });
   console.log(`[measure] pwa: cached API answers: ${cached.length}`);
@@ -73,7 +73,7 @@ test("service worker, manifest and offline reading from the cache", async ({ pag
   await expect(page.getByRole("button", { name: "Main menu" })).toBeVisible();
   await expect(rowOf(page, subject)).toBeVisible({ timeout: 15_000 });
   console.log(`[measure] pwa: offline reload -> cached list: ${Date.now() - started} ms`);
-  await expect(page.getByText("Can't connect to Silo. Retrying…")).toBeVisible({
+  await expect(page.getByText("Can't connect to Marshmail. Retrying…")).toBeVisible({
     timeout: 30_000,
   });
   // The thread read before opens from the cache, body included.
@@ -85,7 +85,7 @@ test("service worker, manifest and offline reading from the cache", async ({ pag
   await context.setOffline(false);
   await page.goto("/u/0/inbox");
   await expect(rowOf(page, subject)).toBeVisible();
-  await expect(page.getByText("Can't connect to Silo. Retrying…")).toBeHidden({
+  await expect(page.getByText("Can't connect to Marshmail. Retrying…")).toBeHidden({
     timeout: 30_000,
   });
 });

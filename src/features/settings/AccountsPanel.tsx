@@ -104,7 +104,7 @@ export function AccountsPanel() {
   );
 }
 
-const BACKUP_DOC = "https://github.com/silopost/silo/blob/main/docs/admin/backup.md";
+const BACKUP_DOC = "https://github.com/marshmail/marshmail/blob/main/docs/admin/backup.md";
 
 /** Static note on backups (plan 3.13): what the metadata backup holds and who runs it. */
 function BackupInfo() {

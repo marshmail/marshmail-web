@@ -30,7 +30,7 @@ function setup(url: string, opts: { local?: boolean; admin?: boolean; forbidden?
 describe("access", () => {
   it("non-admin: no menu entry and the page says Access denied", async () => {
     const { user } = setup("/u/0/inbox", { admin: false });
-    await user.click(await screen.findByRole("button", { name: /dev1@silo.test/ }));
+    await user.click(await screen.findByRole("button", { name: /dev1@marshmail.test/ }));
     expect(await screen.findByRole("menuitem", { name: "Manage accounts" })).toBeInTheDocument();
     expect(screen.queryByRole("menuitem", { name: "Administration" })).not.toBeInTheDocument();
   });
@@ -48,7 +48,7 @@ describe("access", () => {
 
   it("admin: Administracja in the account menu opens the users", async () => {
     const { user, router } = setup("/u/0/inbox");
-    await user.click(await screen.findByRole("button", { name: /dev1@silo.test/ }));
+    await user.click(await screen.findByRole("button", { name: /dev1@marshmail.test/ }));
     await user.click(await screen.findByRole("menuitem", { name: "Administration" }));
     expect(await screen.findByRole("table", { name: "Users" })).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/u/0/admin/users");
@@ -59,7 +59,7 @@ describe("users", () => {
   it("lists users with their accounts and states", async () => {
     setup("/u/0/admin/users");
     const table = await screen.findByRole("table", { name: "Users" });
-    const ala = within(table).getByRole("row", { name: /ala@silo.test/ });
+    const ala = within(table).getByRole("row", { name: /ala@marshmail.test/ });
     expect(within(ala).getByText("ala@example.com")).toBeInTheDocument();
     expect(within(ala).getByText("Sign-in error")).toHaveAttribute("data-state", "auth_failed");
     // Mode imap: users appear at their first sign-in, nobody is added here.
@@ -85,20 +85,20 @@ describe("users", () => {
     await user.click(await screen.findByRole("button", { name: "Add user" }));
     const dialog = await screen.findByRole("dialog", { name: "Add user" });
     expect(within(dialog).getByLabelText("Email")).toHaveFocus();
-    await user.type(within(dialog).getByLabelText("Email"), "nowy@silo.test");
+    await user.type(within(dialog).getByLabelText("Email"), "nowy@marshmail.test");
     await user.type(within(dialog).getByLabelText("Display name (optional)"), "Nowy");
     await user.click(within(dialog).getByRole("button", { name: "Add" }));
 
     const temp = await screen.findByRole("dialog", { name: "Temporary password" });
     expect(within(temp).getByLabelText("Temporary password")).toHaveTextContent("Tymczasowe-1234");
     expect(admin.state.calls.create).toEqual([
-      { email: "nowy@silo.test", displayName: "Nowy", isAdmin: false },
+      { email: "nowy@marshmail.test", displayName: "Nowy", isAdmin: false },
     ]);
     await user.click(within(temp).getByRole("button", { name: "Done" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(screen.queryByText("Tymczasowe-1234")).not.toBeInTheDocument();
     expect(
-      await within(screen.getByRole("table")).findByRole("row", { name: /nowy@silo.test/ }),
+      await within(screen.getByRole("table")).findByRole("row", { name: /nowy@marshmail.test/ }),
     ).toBeInTheDocument();
   });
 
@@ -106,7 +106,7 @@ describe("users", () => {
     const { user } = setup("/u/0/admin/users", { local: true });
     await user.click(await screen.findByRole("button", { name: "Add user" }));
     const dialog = await screen.findByRole("dialog", { name: "Add user" });
-    await user.type(within(dialog).getByLabelText("Email"), "ala@silo.test");
+    await user.type(within(dialog).getByLabelText("Email"), "ala@marshmail.test");
     await user.type(within(dialog).getByLabelText("Password (optional)"), "dlugie-haslo-1");
     await user.click(within(dialog).getByRole("button", { name: "Add" }));
     expect(await within(dialog).findByRole("alert")).toHaveTextContent("already exists");
@@ -114,14 +114,14 @@ describe("users", () => {
 
   it("blocks a user, refuses a self change with its message", async () => {
     const { admin, user } = setup("/u/0/admin/users");
-    await user.click(await screen.findByRole("button", { name: "Actions: ala@silo.test" }));
+    await user.click(await screen.findByRole("button", { name: "Actions: ala@marshmail.test" }));
     await user.click(await screen.findByRole("menuitem", { name: "Block" }));
     await waitFor(() => expect(admin.state.calls.patch).toEqual([{ id: "u_2", disabled: true }]));
-    const ala = await screen.findByRole("row", { name: /ala@silo.test/ });
+    const ala = await screen.findByRole("row", { name: /ala@marshmail.test/ });
     await waitFor(() => expect(within(ala).getAllByText("yes")).toHaveLength(2));
 
     // The admin's own row has the self-changing actions disabled.
-    await user.click(screen.getByRole("button", { name: "Actions: dev1@silo.test" }));
+    await user.click(screen.getByRole("button", { name: "Actions: dev1@marshmail.test" }));
     expect(await screen.findByRole("menuitem", { name: "Block" })).toHaveAttribute("data-disabled");
   });
 
@@ -134,7 +134,7 @@ describe("users", () => {
         return HttpResponse.json({ status: 409, code: "admin_self_change" }, { status: 409 });
       }),
     );
-    await user.click(await screen.findByRole("button", { name: "Actions: ala@silo.test" }));
+    await user.click(await screen.findByRole("button", { name: "Actions: ala@marshmail.test" }));
     await user.click(await screen.findByRole("menuitem", { name: "Make administrator" }));
     await waitFor(() => expect(admin.state.calls.patch).toHaveLength(1));
     expect(
@@ -144,16 +144,16 @@ describe("users", () => {
 
   it("resets TOTP and the password, deletes after typing the address", async () => {
     const { admin, user } = setup("/u/0/admin/users", { local: true });
-    await user.click(await screen.findByRole("button", { name: "Actions: ala@silo.test" }));
+    await user.click(await screen.findByRole("button", { name: "Actions: ala@marshmail.test" }));
     await user.click(await screen.findByRole("menuitem", { name: "Reset TOTP" }));
     await user.click(
       within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Reset TOTP" }),
     );
     await waitFor(() => expect(admin.state.calls.totpReset).toEqual(["u_2"]));
 
-    await user.click(screen.getByRole("button", { name: "Actions: ala@silo.test" }));
+    await user.click(screen.getByRole("button", { name: "Actions: ala@marshmail.test" }));
     await user.click(await screen.findByRole("menuitem", { name: "Reset password" }));
-    const pw = await screen.findByRole("dialog", { name: "New password for ala@silo.test" });
+    const pw = await screen.findByRole("dialog", { name: "New password for ala@marshmail.test" });
     await user.click(within(pw).getByRole("button", { name: "Generate" }));
     const generated = (within(pw).getByLabelText("New password") as HTMLInputElement).value;
     expect(generated).toHaveLength(16);
@@ -162,16 +162,19 @@ describe("users", () => {
       expect(admin.state.calls.patch).toEqual([{ id: "u_2", password: generated }]),
     );
 
-    await user.click(screen.getByRole("button", { name: "Actions: ala@silo.test" }));
+    await user.click(screen.getByRole("button", { name: "Actions: ala@marshmail.test" }));
     await user.click(await screen.findByRole("menuitem", { name: "Delete" }));
-    const del = await screen.findByRole("dialog", { name: "Delete the user ala@silo.test?" });
+    const del = await screen.findByRole("dialog", { name: "Delete the user ala@marshmail.test?" });
     const confirm = within(del).getByRole("button", { name: "Delete" });
     expect(confirm).toBeDisabled();
-    await user.type(within(del).getByLabelText("Type ala@silo.test to confirm"), "ala@silo.test");
+    await user.type(
+      within(del).getByLabelText("Type ala@marshmail.test to confirm"),
+      "ala@marshmail.test",
+    );
     await user.click(confirm);
     await waitFor(() => expect(admin.state.calls.deleteUser).toEqual(["u_2"]));
     await waitFor(() =>
-      expect(screen.queryByRole("row", { name: /ala@silo.test/ })).not.toBeInTheDocument(),
+      expect(screen.queryByRole("row", { name: /ala@marshmail.test/ })).not.toBeInTheDocument(),
     );
   });
 });
@@ -185,7 +188,7 @@ describe("accounts", () => {
     expect(within(row).getByText("imap.example.com")).toBeInTheDocument();
     expect(within(row).getByText("OAuth2")).toBeInTheDocument();
     expect(
-      within(within(table).getByRole("row", { name: /dev1@silo.test/ })).getByText("Password"),
+      within(within(table).getByRole("row", { name: /dev1@marshmail.test/ })).getByText("Password"),
     ).toBeInTheDocument();
     expect(within(row).getByText("AUTHENTICATIONFAILED")).toBeInTheDocument();
     expect(within(row).getByText("never")).toBeInTheDocument();
@@ -206,7 +209,7 @@ describe("jobs", () => {
     const first = within(table).getByRole("row", { name: /job_1/ });
     const error = within(first).getByTitle(/^NO \[TRYCREATE\]/);
     expect(error.textContent!.endsWith("…")).toBe(true);
-    expect(within(first).getByText("ala@example.com (ala@silo.test)")).toBeInTheDocument();
+    expect(within(first).getByText("ala@example.com (ala@marshmail.test)")).toBeInTheDocument();
     expect(within(first).getByText("8/8")).toBeInTheDocument();
 
     await user.click(within(first).getByRole("button", { name: "Retry job_1" }));

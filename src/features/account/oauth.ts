@@ -2,7 +2,7 @@ import { api } from "../../api/client";
 import { call } from "../../api/errors";
 import type { Account } from "../../api/types";
 
-/** OAuth2 providers of silo-server (GET /meta oauthProviders, POST /oauth/{provider}/start). */
+/** OAuth2 providers of marshmail-server (GET /meta oauthProviders, POST /oauth/{provider}/start). */
 export type OAuthProvider = "google" | "microsoft";
 
 export const oauthConfig = {

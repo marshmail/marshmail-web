@@ -30,27 +30,27 @@ it("redirects to the login page without a session and shows the server version",
   const { router } = renderApp("/u/0/inbox");
   expect(await screen.findByRole("heading", { name: "Sign in" })).toBeInTheDocument();
   expect(router.state.location.pathname).toBe("/login");
-  expect(await screen.findByText("Silo · server 0.3.0")).toBeInTheDocument();
+  expect(await screen.findByText("Marshmail · server 0.3.0")).toBeInTheDocument();
 });
 
 it("shows that the server is unreachable", async () => {
   loggedOut();
   server.use(http.get("*/api/v1/meta", () => HttpResponse.error()));
   renderApp("/login");
-  expect(await screen.findByText("Can't connect to the Silo server.")).toBeInTheDocument();
+  expect(await screen.findByText("Can't connect to the Marshmail server.")).toBeInTheDocument();
 });
 
 it("signs in and opens the inbox", async () => {
   const mail = loggedOut();
   const user = userEvent.setup();
   const { router } = renderApp("/login");
-  await user.type(await screen.findByLabelText("Email address"), "dev1@silo.test");
+  await user.type(await screen.findByLabelText("Email address"), "dev1@marshmail.test");
   await user.type(screen.getByLabelText("Password"), "devpass1");
   await user.click(screen.getByRole("button", { name: "Sign in" }));
 
   expect(await screen.findByRole("row", { name: /Temat 1/ })).toBeInTheDocument();
   expect(router.state.location.pathname).toBe("/u/0/inbox");
-  expect(mail.state.calls.login).toEqual([{ email: "dev1@silo.test", password: "devpass1" }]);
+  expect(mail.state.calls.login).toEqual([{ email: "dev1@marshmail.test", password: "devpass1" }]);
   expect(getCsrfToken()).toBe("csrf-1");
 });
 
@@ -58,7 +58,7 @@ it("shows one message for invalid_credentials", async () => {
   loggedOut();
   const user = userEvent.setup();
   const { router } = renderApp("/login");
-  await user.type(await screen.findByLabelText("Email address"), "dev1@silo.test");
+  await user.type(await screen.findByLabelText("Email address"), "dev1@marshmail.test");
   await user.type(screen.getByLabelText("Password"), "wrong");
   await user.click(screen.getByRole("button", { name: "Sign in" }));
 
@@ -78,7 +78,7 @@ it("explains the rate limit with Retry-After", async () => {
   );
   const user = userEvent.setup();
   renderApp("/login");
-  await user.type(await screen.findByLabelText("Email address"), "dev1@silo.test");
+  await user.type(await screen.findByLabelText("Email address"), "dev1@marshmail.test");
   await user.type(screen.getByLabelText("Password"), "devpass1");
   await user.click(screen.getByRole("button", { name: "Sign in" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("Try again in 30 s.");
@@ -93,15 +93,15 @@ function localMode(totp: boolean) {
 }
 
 async function typePassword(user: ReturnType<typeof userEvent.setup>, password = "devpass1") {
-  await user.type(await screen.findByLabelText("Email address"), "dev1@silo.test");
+  await user.type(await screen.findByLabelText("Email address"), "dev1@marshmail.test");
   await user.type(screen.getByLabelText("Password"), password);
   await user.click(screen.getByRole("button", { name: "Sign in" }));
 }
 
-it("mode local: Silo heading without the mail server hint", async () => {
+it("mode local: Marshmail heading without the mail server hint", async () => {
   localMode(false);
   renderApp("/login");
-  expect(await screen.findByRole("heading", { name: "Sign in to Silo" })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "Sign in to Marshmail" })).toBeInTheDocument();
   expect(screen.queryByText(/skrzynki pocztowej/)).not.toBeInTheDocument();
 });
 
@@ -127,9 +127,9 @@ it("mode local: asks for the TOTP code after the password and signs in with it",
   expect(await screen.findByRole("row", { name: /Temat 1/ })).toBeInTheDocument();
   expect(router.state.location.pathname).toBe("/u/0/inbox");
   expect(local.state.calls.login).toEqual([
-    { email: "dev1@silo.test", password: "devpass1" },
-    { email: "dev1@silo.test", password: "devpass1", totpCode: "000000" },
-    { email: "dev1@silo.test", password: "devpass1", totpCode: "123456" },
+    { email: "dev1@marshmail.test", password: "devpass1" },
+    { email: "dev1@marshmail.test", password: "devpass1", totpCode: "000000" },
+    { email: "dev1@marshmail.test", password: "devpass1", totpCode: "123456" },
   ]);
   expect(JSON.stringify({ ...localStorage })).not.toContain("devpass1");
   expect(JSON.stringify({ ...sessionStorage })).not.toContain("devpass1");
@@ -184,7 +184,7 @@ it("mode local: a user without mail accounts is offered Dodaj konto", async () =
   const { router } = renderApp("/login");
   await typePassword(user);
   expect(
-    await screen.findByRole("heading", { name: "You don't have a mail account in Silo yet" }),
+    await screen.findByRole("heading", { name: "You don't have a mail account in Marshmail yet" }),
   ).toBeInTheDocument();
   await user.click(screen.getByRole("link", { name: "Add account" }));
   expect(await screen.findByRole("dialog", { name: "Add account" })).toBeInTheDocument();
@@ -192,7 +192,7 @@ it("mode local: a user without mail accounts is offered Dodaj konto", async () =
 });
 
 it("uses the last language of the browser and then the user's setting", async () => {
-  localStorage.setItem("silo.language", "pl");
+  localStorage.setItem("marshmail.language", "pl");
   setLocale("pl");
   const mail = loggedOut();
   mail.session.settings.language = "en";
@@ -200,11 +200,11 @@ it("uses the last language of the browser and then the user's setting", async ()
   renderApp("/login");
   expect(await screen.findByRole("heading", { name: "Zaloguj się" })).toBeInTheDocument();
   expect(document.documentElement.lang).toBe("pl");
-  await user.type(screen.getByLabelText("Adres e-mail"), "dev1@silo.test");
+  await user.type(screen.getByLabelText("Adres e-mail"), "dev1@marshmail.test");
   await user.type(screen.getByLabelText("Hasło"), "devpass1");
   await user.click(screen.getByRole("button", { name: "Zaloguj" }));
   expect(await screen.findByRole("link", { name: /Inbox/ })).toBeInTheDocument();
-  expect(localStorage.getItem("silo.language")).toBe("en");
+  expect(localStorage.getItem("marshmail.language")).toBe("en");
   expect(document.documentElement.lang).toBe("en");
 });
 
@@ -216,10 +216,10 @@ it("shows the login screen in the last theme of the browser, then the user's the
   renderApp("/login");
   expect(await screen.findByRole("heading", { name: "Sign in" })).toBeInTheDocument();
   expect(document.documentElement.dataset.theme).toBe("dark");
-  await user.type(screen.getByLabelText("Email address"), "dev1@silo.test");
+  await user.type(screen.getByLabelText("Email address"), "dev1@marshmail.test");
   await user.type(screen.getByLabelText("Password"), "devpass1");
   await user.click(screen.getByRole("button", { name: "Sign in" }));
   expect(await screen.findByRole("link", { name: /Inbox/ })).toBeInTheDocument();
   expect(document.documentElement.dataset.theme).toBe("rose");
-  expect(localStorage.getItem("silo.theme")).toBe("rose");
+  expect(localStorage.getItem("marshmail.theme")).toBe("rose");
 });

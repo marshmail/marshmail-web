@@ -11,8 +11,8 @@ const p3 = (n: number, one: string, few: string, many: string) =>
 
 /** UI strings in Polish: a translation of messages/en.ts with the same keys. */
 export const pl: Messages = {
-  appName: "Silo",
-  appDescription: "Poczta e-mail Silo",
+  appName: "Marshmail",
+  appDescription: "Poczta e-mail Marshmail",
   inboxTitle: "Odebrane",
   loading: "Wczytywanie…",
   retry: "Ponów",
@@ -20,7 +20,7 @@ export const pl: Messages = {
   cancel: "Anuluj",
   undo: "Cofnij",
   genericError: "Nie udało się. Spróbuj ponownie.",
-  serverUnreachable: "Nie można połączyć się z serwerem Silo.",
+  serverUnreachable: "Nie można połączyć się z serwerem Marshmail.",
 
   dateFormats: {
     time: "HH:mm",
@@ -34,7 +34,7 @@ export const pl: Messages = {
   // login
   loginTitle: "Zaloguj się",
   loginSubtitle: "Użyj adresu i hasła swojej skrzynki pocztowej",
-  serverVersion: (version: string) => `Silo · serwer ${version}`,
+  serverVersion: (version: string) => `Marshmail · serwer ${version}`,
   email: "Adres e-mail",
   password: "Hasło",
   signIn: "Zaloguj",
@@ -45,7 +45,7 @@ export const pl: Messages = {
       ? `Zbyt wiele prób logowania. Spróbuj ponownie za ${seconds} s.`
       : "Zbyt wiele prób logowania. Spróbuj ponownie później.",
   login: {
-    localTitle: "Zaloguj się do Silo",
+    localTitle: "Zaloguj się do Marshmail",
     invalidLocal: "Nieprawidłowy e-mail, hasło lub kod.",
     codeTitle: "Weryfikacja dwuetapowa",
     codeHint: "Wpisz 6-cyfrowy kod z aplikacji uwierzytelniającej.",
@@ -60,7 +60,7 @@ export const pl: Messages = {
 
   // shell
   mainMenu: "Menu główne",
-  homeLink: "Silo – strona główna",
+  homeLink: "Marshmail – strona główna",
   compose: "Utwórz",
   more: "Więcej",
   less: "Mniej",
@@ -133,7 +133,7 @@ export const pl: Messages = {
   signOut: "Wyloguj",
   shortcuts: "Skróty klawiszowe",
   noAccount: "To konto nie istnieje.",
-  noAccountsYet: "Nie masz jeszcze konta pocztowego w Silo",
+  noAccountsYet: "Nie masz jeszcze konta pocztowego w Marshmail",
   noAccountsHint: "Dodaj skrzynkę, aby zobaczyć tu swoją pocztę.",
   unknownLabel: "Nie znaleziono etykiety.",
 
@@ -151,7 +151,7 @@ export const pl: Messages = {
     `Synchronizowanie skrzynki: ${done} z ${total} wiadomości · Wyszukiwanie może być niepełne`,
   initialSyncLabel: "Postęp synchronizacji skrzynki",
   mailServerOffline: (host: string) => `Brak połączenia z serwerem poczty (${host}).`,
-  siloOffline: "Brak połączenia z Silo. Ponawiam…",
+  marshmailOffline: "Brak połączenia z Marshmail. Ponawiam…",
   retryNow: "Ponów teraz",
   pendingSync: "Oczekuje na synchronizację z serwerem",
 
@@ -436,7 +436,7 @@ export const pl: Messages = {
     language: "Język",
     theme: "Motyw",
     themeHint:
-      "Kolory Silo w tej i Twoich innych przeglądarkach. Wiadomości zachowują własne kolory.",
+      "Kolory Marshmail w tej i Twoich innych przeglądarkach. Wiadomości zachowują własne kolory.",
     themes: {
       default: "Domyślny",
       dark: "Ciemny",
@@ -459,9 +459,9 @@ export const pl: Messages = {
     shortcutsOn: "Skróty klawiszowe włączone",
     conversationView: "Widok wątków (konwersacji)",
     desktopNotifications: "Powiadomienia na pulpicie",
-    desktopNotificationsHint: "Nowe wiadomości w Odebranych, gdy karta Silo jest w tle",
+    desktopNotificationsHint: "Nowe wiadomości w Odebranych, gdy karta Marshmail jest w tle",
     notificationsDenied:
-      "Przeglądarka blokuje powiadomienia dla Silo. Zezwól na nie w ustawieniach witryny.",
+      "Przeglądarka blokuje powiadomienia dla Marshmail. Zezwól na nie w ustawieniach witryny.",
     notificationsUnsupported: "Ta przeglądarka nie obsługuje powiadomień.",
     trustedSenders: "Zaufani nadawcy obrazów",
     trustedSendersHint:
@@ -474,7 +474,7 @@ export const pl: Messages = {
   security: {
     unavailable: "Niedostępne w tym trybie. Logujesz się hasłem skrzynki pocztowej.",
     passwordTitle: "Zmień hasło",
-    passwordHint: "Hasło do Silo. Inne zalogowane urządzenia zostaną wylogowane.",
+    passwordHint: "Hasło do Marshmail. Inne zalogowane urządzenia zostaną wylogowane.",
     currentPassword: "Bieżące hasło",
     newPassword: "Nowe hasło",
     repeatPassword: "Powtórz nowe hasło",
@@ -484,7 +484,7 @@ export const pl: Messages = {
     savePassword: "Zmień hasło",
     passwordChanged: "Hasło zmienione. Inne sesje zostały wylogowane.",
     totpTitle: "Weryfikacja dwuetapowa (TOTP)",
-    totpHint: "Przy logowaniu Silo poprosi o kod z aplikacji uwierzytelniającej.",
+    totpHint: "Przy logowaniu Marshmail poprosi o kod z aplikacji uwierzytelniającej.",
     totpOn: "Włączona",
     totpOff: "Wyłączona",
     totpEnable: "Włącz weryfikację dwuetapową",
@@ -509,7 +509,7 @@ export const pl: Messages = {
     confirm: "Potwierdź",
     backupTitle: "Kody zapasowe",
     backupHint:
-      "Zapisz je w bezpiecznym miejscu. Każdy działa raz, gdy nie masz telefonu. Silo nie pokaże ich ponownie.",
+      "Zapisz je w bezpiecznym miejscu. Każdy działa raz, gdy nie masz telefonu. Marshmail nie pokaże ich ponownie.",
     backupList: "Lista kodów zapasowych",
     copy: "Kopiuj",
     copied: "Skopiowano do schowka.",
@@ -518,7 +518,7 @@ export const pl: Messages = {
     saved: "Zapisałem kody",
     done: "Gotowe",
     sessionsTitle: "Zalogowane urządzenia",
-    sessionsHint: "Sesje Twojego konta Silo w przeglądarkach i aplikacjach.",
+    sessionsHint: "Sesje Twojego konta Marshmail w przeglądarkach i aplikacjach.",
     device: "Urządzenie",
     ip: "Adres IP",
     lastSeen: "Ostatnia aktywność",
@@ -538,7 +538,7 @@ export const pl: Messages = {
     title: "Administracja",
     tabs: { users: "Użytkownicy", accounts: "Konta", jobs: "Zadania" },
     forbidden: "Brak uprawnień",
-    forbiddenHint: "Ta strona jest dostępna tylko dla administratorów Silo.",
+    forbiddenHint: "Ta strona jest dostępna tylko dla administratorów Marshmail.",
     yes: "tak",
     no: "nie",
     // users
@@ -557,14 +557,14 @@ export const pl: Messages = {
     displayName: "Nazwa wyświetlana (opcjonalnie)",
     makeAdmin: "Administrator",
     password: "Hasło (opcjonalnie)",
-    passwordHint: "Puste: Silo wygeneruje hasło tymczasowe.",
+    passwordHint: "Puste: Marshmail wygeneruje hasło tymczasowe.",
     create: "Dodaj",
     userExists: "Użytkownik o tym adresie już istnieje.",
     invalidUser: "Sprawdź adres e-mail i hasło (co najmniej 10 znaków).",
     userCreated: (email: string) => `Dodano użytkownika ${email}.`,
     tempTitle: "Hasło tymczasowe",
     tempHint: (email: string) =>
-      `Przekaż je użytkownikowi ${email} bezpiecznym kanałem. Silo nie pokaże go ponownie.`,
+      `Przekaż je użytkownikowi ${email} bezpiecznym kanałem. Marshmail nie pokaże go ponownie.`,
     tempLabel: "Hasło tymczasowe",
     disable: "Zablokuj",
     enable: "Odblokuj",
@@ -585,7 +585,7 @@ export const pl: Messages = {
     remove: "Usuń",
     removeTitle: (email: string) => `Usunąć użytkownika ${email}?`,
     removeBody:
-      "Silo usunie użytkownika, jego konta i wszystko, co dla nich przechowuje. Skrzynki na serwerach poczty pozostaną nietknięte.",
+      "Marshmail usunie użytkownika, jego konta i wszystko, co dla nich przechowuje. Skrzynki na serwerach poczty pozostaną nietknięte.",
     removeConfirm: (email: string) => `Wpisz ${email}, aby potwierdzić`,
     removed: (email: string) => `Usunięto użytkownika ${email}.`,
     saved: "Zapisano.",
@@ -653,8 +653,8 @@ export const pl: Messages = {
     invalidParent:
       "Nie można zagnieździć etykiety w niej samej, w jej etykiecie podrzędnej ani poza etykietami tego konta.",
     keywordsUnsupported:
-      "Etykiety są zapisywane tylko w Silo – nie będą widoczne w innych programach pocztowych i wymagają kopii zapasowej Silo",
-    localOnly: "Etykieta tylko w Silo – nie jest widoczna w innych programach pocztowych.",
+      "Etykiety są zapisywane tylko w Marshmail – nie będą widoczne w innych programach pocztowych i wymagają kopii zapasowej Marshmail",
+    localOnly: "Etykieta tylko w Marshmail – nie jest widoczna w innych programach pocztowych.",
     partial: (folders: string) => `W folderze ${folders} tylko lokalnie.`,
     counts: (total: number, unread: number) =>
       `${n3(total, "wątek", "wątki", "wątków")}, ${num(unread)} ${p3(unread, "nieprzeczytany", "nieprzeczytane", "nieprzeczytanych")}`,
@@ -714,11 +714,11 @@ export const pl: Messages = {
     title: "Konta",
     keywords: "Etykiety jako słowa kluczowe IMAP",
     keywordsYes: "obsługiwane",
-    keywordsNo: "nieobsługiwane – etykiety tylko w Silo",
+    keywordsNo: "nieobsługiwane – etykiety tylko w Marshmail",
     rebuild: "Odbuduj cache",
     rebuildTitle: (email: string) => `Odbudować cache konta ${email}?`,
     rebuildBody:
-      "Silo usunie lokalną kopię wiadomości tego konta i pobierze ją od nowa z serwera. Etykiety, filtry i ustawienia zostaną. Może to potrwać.",
+      "Marshmail usunie lokalną kopię wiadomości tego konta i pobierze ją od nowa z serwera. Etykiety, filtry i ustawienia zostaną. Może to potrwać.",
     rebuildStarted: "Odbudowa cache rozpoczęta.",
     rebuildBlocked:
       "Nie można teraz odbudować cache: wiadomości czekają na wysłanie albo zmiany na zapis na serwerze. Spróbuj ponownie za chwilę.",
@@ -727,9 +727,9 @@ export const pl: Messages = {
     deadOpsAdmin: "Zobacz w administracji",
     backupTitle: "Kopia zapasowa",
     backupText:
-      "Dane Silo – etykiety, odłożenia, filtry, wersje robocze i ustawienia – trafiają do kopii metadanych. Same wiadomości są na serwerze IMAP i Silo pobierze je ponownie po odtworzeniu.",
+      "Dane Marshmail – etykiety, odłożenia, filtry, wersje robocze i ustawienia – trafiają do kopii metadanych. Same wiadomości są na serwerze IMAP i Marshmail pobierze je ponownie po odtworzeniu.",
     backupAdmin:
-      "Kopie wykonuje administrator Silo poleceniami scripts/backup.sh metadata (metadane) lub scripts/backup.sh full (cała baza).",
+      "Kopie wykonuje administrator Marshmail poleceniami scripts/backup.sh metadata (metadane) lub scripts/backup.sh full (cała baza).",
     backupLink: "Instrukcja kopii zapasowej (docs/admin/backup.md)",
     add: "Dodaj konto",
     oauth: "OAuth",
@@ -739,9 +739,9 @@ export const pl: Messages = {
     savePassword: "Zapisz hasło",
     passwordSaved: "Hasło zapisane.",
     remove: "Usuń konto",
-    removeTitle: (email: string) => `Usunąć konto ${email} z Silo?`,
+    removeTitle: (email: string) => `Usunąć konto ${email} z Marshmail?`,
     removeBody:
-      "Silo usunie konto i wszystko, co dla niego przechowuje (kopię wiadomości, etykiety i filtry). Skrzynka na serwerze poczty pozostanie nietknięta.",
+      "Marshmail usunie konto i wszystko, co dla niego przechowuje (kopię wiadomości, etykiety i filtry). Skrzynka na serwerze poczty pozostanie nietknięta.",
     removed: (email: string) => `Usunięto konto ${email}.`,
     states: {
       connecting: "Łączenie",
@@ -797,7 +797,7 @@ export const pl: Messages = {
     tlsModes: { implicit: "SSL/TLS", starttls: "STARTTLS", none: "brak" },
     tlsNone: "Bez szyfrowania hasło i poczta idą przez sieć jawnym tekstem.",
     username: "Nazwa użytkownika",
-    hostsFixed: "Ta instancja Silo łączy się tylko ze swoim serwerem poczty.",
+    hostsFixed: "Ta instancja Marshmail łączy się tylko ze swoim serwerem poczty.",
     appPasswordHint:
       "Jeśli konto ma weryfikację dwuetapową, użyj hasła aplikacji wygenerowanego u dostawcy poczty.",
     test: "Sprawdź połączenie",
@@ -832,7 +832,7 @@ export const pl: Messages = {
     errors: {
       account_limit_reached: "Osiągnięto limit kont dla tego użytkownika.",
       account_exists: "To konto jest już dodane.",
-      custom_servers_disabled: "Ta instancja Silo nie pozwala na inne serwery poczty.",
+      custom_servers_disabled: "Ta instancja Marshmail nie pozwala na inne serwery poczty.",
       host_not_allowed: "Ten adres serwera jest niedozwolony.",
       validation_failed: "Sprawdź wprowadzone dane.",
       account_test_failed: "Test połączenia nie powiódł się – sprawdź kroki poniżej.",
@@ -848,7 +848,7 @@ export const pl: Messages = {
       oauth_no_email: "Dostawca nie podał adresu e-mail konta.",
       oauth_account_mismatch: "Zalogowano na inne konto niż to, które miało zostać odnowione.",
       account_limit_reached: "Osiągnięto limit kont dla tego użytkownika.",
-      account_test_failed: "Silo nie połączyło się ze skrzynką mimo udanego logowania.",
+      account_test_failed: "Marshmail nie połączyło się ze skrzynką mimo udanego logowania.",
     } as Record<string, string>,
     unknown: "Nie udało się połączyć konta przez logowanie dostawcy.",
   },
@@ -859,7 +859,7 @@ export const pl: Messages = {
     reload: "Odśwież",
   },
   tooManyTabs:
-    "Zbyt wiele otwartych kart Silo – ta karta pobiera zmiany co kilka sekund zamiast na żywo. Zamknij nieużywane karty.",
+    "Zbyt wiele otwartych kart Marshmail – ta karta pobiera zmiany co kilka sekund zamiast na żywo. Zamknij nieużywane karty.",
   rateLimitedToast: (seconds?: number) =>
     seconds
       ? `Zbyt wiele żądań. Spróbuj ponownie za ${seconds} s.`

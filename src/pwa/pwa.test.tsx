@@ -26,8 +26,8 @@ afterAll(() => server.close());
 describe("manifest", () => {
   it("describes an installable standalone app", () => {
     expect(manifest).toMatchObject({
-      name: "Silo",
-      short_name: "Silo",
+      name: "Marshmail",
+      short_name: "Marshmail",
       start_url: "/",
       display: "standalone",
       theme_color: "#f6f8fc",
@@ -63,7 +63,7 @@ describe("offline data", () => {
   it("keeps a session snapshot without the CSRF token", () => {
     const { session } = createMockMail();
     saveOfflineSession(session);
-    expect(localStorage.getItem("silo.offlineSession")).not.toContain("csrf-1");
+    expect(localStorage.getItem("marshmail.offlineSession")).not.toContain("csrf-1");
     expect(loadOfflineSession()).toEqual({ ...session, csrfToken: "" });
   });
 
@@ -90,7 +90,7 @@ describe("offline data", () => {
     server.use(...mail.handlers);
     server.use(http.get("*/api/v1/session", () => HttpResponse.error()));
     renderApp("/u/0/inbox");
-    expect(await screen.findByText("Can't connect to the Silo server.")).toBeInTheDocument();
+    expect(await screen.findByText("Can't connect to the Marshmail server.")).toBeInTheDocument();
   });
 
   it("sign-out clears the cached mail", async () => {
@@ -100,7 +100,7 @@ describe("offline data", () => {
     server.use(...mail.handlers);
     const user = userEvent.setup();
     const { router } = renderApp("/u/0/inbox");
-    await user.click(await screen.findByRole("button", { name: /dev1@silo.test/ }));
+    await user.click(await screen.findByRole("button", { name: /dev1@marshmail.test/ }));
     await user.click(await screen.findByRole("menuitem", { name: "Sign out" }));
     await vi.waitFor(() => expect(router.state.location.pathname).toBe("/login"));
     expect(del).toHaveBeenCalledWith(API_CACHE);

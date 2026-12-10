@@ -1,7 +1,7 @@
-# Contributing to silo-web
+# Contributing to marshmail-web
 
 The main contributing guide lives in the
-[`silo` repository](https://github.com/silopost/silo/blob/main/CONTRIBUTING.md). This is a short summary.
+[`marshmail` repository](https://github.com/marshmail/marshmail/blob/main/CONTRIBUTING.md). This is a short summary.
 
 - Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, `docs:` ...).
 - Run `npm run lint && npm test` before opening a PR (CI also runs `typecheck`, `format:check` and `build`).

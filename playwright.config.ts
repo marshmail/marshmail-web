@@ -3,11 +3,11 @@ import { e2eEnv } from "./e2e/support/env";
 
 /**
  * End-to-end tests of Faza 3 (plan, roadmap "Definition of done") against the full dev stack:
- * silo-server, Postgres and docker-mailserver from `silo/docker-compose.dev.yml`, checked on the
+ * marshmail-server, Postgres and docker-mailserver from `marshmail/docker-compose.dev.yml`, checked on the
  * mail server over IMAP. The tests share the dev mailboxes, so they run one at a time.
  *
  * The web app is a production build served by `vite preview` (performance is measured on the
- * real bundle) with /api proxied to the compose silo-server; set SILO_E2E_WEB_URL to test an
+ * real bundle) with /api proxied to the compose marshmail-server; set MARSHMAIL_E2E_WEB_URL to test an
  * already running instance instead.
  */
 const env = e2eEnv();
@@ -35,7 +35,7 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
     },
   ],
-  webServer: process.env.SILO_E2E_WEB_URL
+  webServer: process.env.MARSHMAIL_E2E_WEB_URL
     ? undefined
     : {
         command: `npm run build && npx vite preview --port ${env.webPort} --strictPort`,

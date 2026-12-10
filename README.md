@@ -1,17 +1,17 @@
-# silo-web
+# marshmail-web
 
-**Web client of Silopost**, the open-source, self-hosted Gmail alternative: a Gmail-like
+**Web client of Marshmail**, the open-source, self-hosted Gmail alternative: a Gmail-like
 single-page app and PWA in React 19, TypeScript (strict), Vite and Tailwind CSS 4, talking to
-[`silo-server`](https://github.com/silopost/silo-server) through `/api/v1/*`.
+[`marshmail-server`](https://github.com/marshmail/marshmail-server) through `/api/v1/*`.
 
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v0.9.2-informational.svg)](https://github.com/silopost/silo-web/releases)
+[![Release](https://img.shields.io/badge/release-v0.9.2-informational.svg)](https://github.com/marshmail/marshmail-web/releases)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-339933.svg)](.nvmrc)
-[![CI](https://github.com/silopost/silo-web/actions/workflows/ci.yml/badge.svg)](https://github.com/silopost/silo-web/actions/workflows/ci.yml)
+[![CI](https://github.com/marshmail/marshmail-web/actions/workflows/ci.yml/badge.svg)](https://github.com/marshmail/marshmail-web/actions/workflows/ci.yml)
 
 ## Contents
 
-- [What is Silopost?](#what-is-silopost)
+- [What is Marshmail?](#what-is-marshmail)
 - [Features](#features)
 - [Repositories](#repositories)
 - [Requirements](#requirements)
@@ -29,14 +29,14 @@ single-page app and PWA in React 19, TypeScript (strict), Vite and Tailwind CSS 
 - [Contributing](#contributing)
 - [License](#license)
 
-## What is Silopost?
+## What is Marshmail?
 
-Silopost gives you the Gmail experience on your own server and **without Gmail's limits**: no
+Marshmail gives you the Gmail experience on your own server and **without Gmail's limits**: no
 15 GB cap shared with Drive and Photos, no ads, several mailboxes from any providers side by side,
 and nobody who can lock you out. It is a **mail client** (like Roundcube or Thunderbird with
 Gmail's UX), not a mail server: it connects to any IMAP/SMTP server, and storage is bounded only by
 that server's disk. The overview, the Gmail comparison and the deployment stack are in the
-[`silo`](https://github.com/silopost/silo) repository.
+[`marshmail`](https://github.com/marshmail/marshmail) repository.
 
 ## Features
 
@@ -55,43 +55,43 @@ that server's disk. The overview, the Gmail comparison and the deployment stack 
   shared across clients, desktop notifications.
 - Multiple accounts with an account switcher, unread badges, a "From" picker, **Add account** with
   autoconfiguration and **Sign in with Google / Microsoft** (OAuth2).
-- Mode `local`: Silo sign-in with TOTP, Settings → Security (password, TOTP, signed-in devices) and
+- Mode `local`: Marshmail sign-in with TOTP, Settings → Security (password, TOTP, signed-in devices) and
   an Administration panel (users, accounts, jobs).
 - Real-time updates over SSE with a polling fallback.
 - **PWA**: installable, offline reading of cached lists and messages, update banner.
 - Accessible (axe, WCAG 2.2 AA, without violations in the e2e suite) and fully keyboard-driven
   (Gmail shortcuts).
 - UI in **English** (default) and **Polish**, chosen in Settings → General
-  ([ADR 0015](https://github.com/silopost/silo/blob/main/docs/adr/0015-i18n-typed-dictionaries.md)).
+  ([ADR 0015](https://github.com/marshmail/marshmail/blob/main/docs/adr/0015-i18n-typed-dictionaries.md)).
 
 ## Repositories
 
-| Repository                                                    | License  | Contents                                                            |
-| ------------------------------------------------------------- | -------- | ------------------------------------------------------------------- |
-| [`silo`](https://github.com/silopost/silo)                    | MIT      | Orchestration (Docker Compose, Caddy, scripts), documentation, ADRs |
-| [`silo-server`](https://github.com/silopost/silo-server)      | AGPL-3.0 | Go backend: API, SSE, IMAP sync, SMTP, workers                      |
-| [`silo-web`](https://github.com/silopost/silo-web) (this one) | AGPL-3.0 | React/TypeScript web client and PWA                                 |
-| [`silo-mobile`](https://github.com/silopost/silo-mobile)      | AGPL-3.0 | React Native/Expo Android client                                    |
+| Repository                                                               | License  | Contents                                                            |
+| ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------- |
+| [`marshmail`](https://github.com/marshmail/marshmail)                    | MIT      | Orchestration (Docker Compose, Caddy, scripts), documentation, ADRs |
+| [`marshmail-server`](https://github.com/marshmail/marshmail-server)      | AGPL-3.0 | Go backend: API, SSE, IMAP sync, SMTP, workers                      |
+| [`marshmail-web`](https://github.com/marshmail/marshmail-web) (this one) | AGPL-3.0 | React/TypeScript web client and PWA                                 |
+| [`marshmail-mobile`](https://github.com/marshmail/marshmail-mobile)      | AGPL-3.0 | React Native/Expo Android client                                    |
 
-`silo-web` 0.9.2 requires `silo-server` 0.9.0 or newer (see the
-[compatibility matrix](https://github.com/silopost/silo/blob/main/docs/compat-matrix.md)); its API
-types are generated from `silo-server` v0.11.1, whose only change to the contract is the description of
-`POST /drafts` (the quote wrapped in `silo_quote`); older servers work too, their quotes stay editable.
+`marshmail-web` 0.9.2 requires `marshmail-server` 0.9.0 or newer (see the
+[compatibility matrix](https://github.com/marshmail/marshmail/blob/main/docs/compat-matrix.md)); its API
+types are generated from `marshmail-server` commit `ee2d681`, whose only change to the contract is the description of
+`POST /drafts` (the quote wrapped in `marshmail_quote`); older servers work too, their quotes stay editable.
 
 ## Requirements
 
 - Node.js 22 or newer (`.nvmrc`: 22) and npm.
-- A running `silo-server` with a mail server, normally the dev stack of the
-  [`silo`](https://github.com/silopost/silo) repository (Docker).
+- A running `marshmail-server` with a mail server, normally the dev stack of the
+  [`marshmail`](https://github.com/marshmail/marshmail) repository (Docker).
 - For end-to-end tests: Playwright's Chromium (`npx playwright install chromium`).
 
 ## Quick start
 
-With the backend from the `silo` repository cloned next to this one:
+With the backend from the `marshmail` repository cloned next to this one:
 
 ```sh
-# in ../silo: Postgres, mail server and silo-server, plus sample mail (once)
-scripts/dev-up.sh postgres mailserver silo-server
+# in ../marshmail: Postgres, mail server and marshmail-server, plus sample mail (once)
+scripts/dev-up.sh postgres mailserver marshmail-server
 scripts/seed-mail.sh --all
 
 # here
@@ -99,8 +99,8 @@ npm ci
 npm run dev
 ```
 
-Open <http://localhost:5173> and sign in as `dev1@silo.test` / `devpass1` (more test mailboxes in
-the [silo README](https://github.com/silopost/silo#dev-mail-server-and-test-mailboxes)).
+Open <http://localhost:5173> and sign in as `dev1@marshmail.test` / `devpass1` (more test mailboxes in
+the [marshmail README](https://github.com/marshmail/marshmail#dev-mail-server-and-test-mailboxes)).
 
 The dev server proxies `/api` to `http://localhost:8080`. Point it elsewhere with
 `VITE_API_PROXY`:
@@ -109,12 +109,12 @@ The dev server proxies `/api` to `http://localhost:8080`. Point it elsewhere wit
 VITE_API_PROXY=http://localhost:8090 npm run dev
 ```
 
-The full dev stack (`silo/scripts/dev-up.sh` without arguments) also runs this app in a `node:22`
-container on port `SILO_DEV_WEB_PORT` (default 5173).
+The full dev stack (`marshmail/scripts/dev-up.sh` without arguments) also runs this app in a `node:22`
+container on port `MARSHMAIL_DEV_WEB_PORT` (default 5173).
 
 ## Configuration
 
-silo-web has no runtime configuration file: everything instance-specific (server version,
+marshmail-web has no runtime configuration file: everything instance-specific (server version,
 `minWebVersion`, sign-in mode, OAuth2 providers, custom servers, attachment limit) comes from
 `GET /api/v1/meta`. The production build expects the API on the same origin under `/api`.
 
@@ -122,10 +122,10 @@ Build and dev-time environment variables:
 
 | Variable           | Default                 | Description                                                                                                                                             |
 | ------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `VITE_API_PROXY`   | `http://localhost:8080` | Target of the `/api` proxy of `npm run dev` and `vite preview`. The browser's `Host` is kept, so silo-server accepts the `Origin` on any port.          |
+| `VITE_API_PROXY`   | `http://localhost:8080` | Target of the `/api` proxy of `npm run dev` and `vite preview`. The browser's `Host` is kept, so marshmail-server accepts the `Origin` on any port.     |
 | `VITE_USE_POLLING` | unset                   | Any value makes Vite poll for file changes (the dev Compose stack sets it: Docker Desktop on Windows does not forward file events through bind mounts). |
 
-`package.json` declares the targeted server release as `silo.serverRef` (currently `v0.11.1`), see
+`package.json` declares the targeted server release as `marshmail.serverRef` (currently the commit `ee2d681`, until the release tag exists), see
 [API contract](#api-contract). The variables of the end-to-end tests are listed under
 [End-to-end tests](#end-to-end-tests).
 
@@ -141,7 +141,7 @@ Build and dev-time environment variables:
 | `npm run format` / `format:check` | Prettier                                                                     |
 | `npm test` / `test:watch`         | Vitest unit and component tests                                              |
 | `npm run e2e`                     | Playwright end-to-end tests against a running backend                        |
-| `npm run gen:api`                 | Regenerate `src/api/schema.d.ts` from silo-server's OpenAPI document         |
+| `npm run gen:api`                 | Regenerate `src/api/schema.d.ts` from marshmail-server's OpenAPI document    |
 | `npm run gen:icons`               | Rasterise the PWA icons from `public/icons/icon.svg`                         |
 
 ## Running in production
@@ -149,15 +149,15 @@ Build and dev-time environment variables:
 The image is a static build served by nginx:
 
 ```sh
-docker build -t silo-web .
-docker run --rm -p 8081:80 silo-web
+docker build -t marshmail-web .
+docker run --rm -p 8081:80 marshmail-web
 ```
 
 `nginx.conf` serves hashed assets as immutable and falls back to `index.html` for every SPA route.
 The image does not proxy the API: in production run it behind a reverse proxy that sends `/api/*`
-to silo-server on the same origin. The production stack of the
-[`silo`](https://github.com/silopost/silo) repository does exactly that with Caddy (published
-image `ghcr.io/silopost/silo-web`, tag `SILO_WEB_TAG`) and sets the security headers and CSP of the
+to marshmail-server on the same origin. The production stack of the
+[`marshmail`](https://github.com/marshmail/marshmail) repository does exactly that with Caddy (published
+image `ghcr.io/marshmail/marshmail-web`, tag `MARSHMAIL_WEB_TAG`) and sets the security headers and CSP of the
 SPA in its `Caddyfile`. If you use your own proxy, copy those headers, and keep `/api/v1/events`
 unbuffered (SSE).
 
@@ -165,7 +165,7 @@ The service worker registers only over HTTPS (or on `localhost`).
 
 ### Container image
 
-A push to `main` publishes `ghcr.io/silopost/silo-web:edge`; a tag `vX.Y.Z` publishes `X.Y.Z`, `X.Y`
+A push to `main` publishes `ghcr.io/marshmail/marshmail-web:edge`; a tag `vX.Y.Z` publishes `X.Y.Z`, `X.Y`
 and `latest` (a prerelease tag only its own version), all for `linux/amd64` and `linux/arm64`
 (`.github/workflows/ci.yml` and `.github/workflows/release.yml`). After the first publication the
 GHCR package has to be switched to public once (Package settings → Change visibility on GitHub),
@@ -179,7 +179,7 @@ otherwise an anonymous `docker pull` fails.
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `src/routes/`                 | TanStack Router file routes: `login`, `_app` (session guard, AppShell), `_app.u.$account.$label[.$threadId]`, `_app.u.$account.search[.$threadId]`, `_app.u.$account.settings.{general,labels,filters,accounts,security}`, `_app.u.$account.admin.{users,accounts,jobs}` |
 | `src/routeTree.gen.ts`        | generated by `@tanstack/router-plugin` on `dev`/`build`; committed so that `typecheck` works without a build                                                                                                                                                             |
-| `src/api/`                    | `client.ts` (openapi-fetch, CSRF, `X-Silo-Client` per tab), `queries/`, `mutations/` (optimistic thread actions and undo), `events.ts` (SSE with polling fallback), `schema.d.ts` (generated)                                                                            |
+| `src/api/`                    | `client.ts` (openapi-fetch, CSRF, `X-Marshmail-Client` per tab), `queries/`, `mutations/` (optimistic thread actions and undo), `events.ts` (SSE with polling fallback), `schema.d.ts` (generated)                                                                       |
 | `src/state/`                  | zustand: UI state, preferences in localStorage, snackbar, connection                                                                                                                                                                                                     |
 | `src/shortcuts/`              | `keymap.ts`, `useShortcuts.ts`, `ShortcutsHelpDialog.tsx`                                                                                                                                                                                                                |
 | `src/features/`               | `account`, `admin`, `security`, `nav`, `topbar`, `search`, `snooze`, `settings`, `labels`, `notifications`, `sync`, `threadlist`, `thread`, `compose`, `toasts`                                                                                                          |
@@ -219,7 +219,7 @@ and ink-muted on surfaces and rows, text on primary, warnings, errors, tooltips 
 `src/lib/theme.ts` follows `settings.theme` of the server (`default` until the user chooses;
 `settings.updated` brings a change from another session), sets `data-theme` and
 `<meta name="theme-color">` without a reload and remembers the last theme in localStorage
-(`silo.theme`). `public/theme-boot.js`, a classic script in `<head>` (the CSP allows no inline
+(`marshmail.theme`). `public/theme-boot.js`, a classic script in `<head>` (the CSP allows no inline
 scripts), applies it before the first paint, on the sign-in page too. An older server without
 `settings.theme` leaves the local choice as it is.
 
@@ -245,7 +245,7 @@ deduplication and the send queue; the browser keeps no copy of drafts and only w
 the page with unsaved edits.
 
 The quote of a reply or forward to an HTML message comes from the server wrapped in an element
-with the class `silo_quote` (`features/compose/verbatimQuote.ts`). TipTap's schema has no tables,
+with the class `marshmail_quote` (`features/compose/verbatimQuote.ts`; drafts and messages from before the rename carry `silo_quote`, which is recognised and kept as it is). TipTap's schema has no tables,
 styles or colours, so the editor keeps that quote as one opaque block instead of parsing it: the
 node holds the quoted HTML as a string, shows it in the reader's sandboxed frame
 (`features/thread/SandboxedHtml.tsx`: same sandbox, paper, automatic height and remote-image
@@ -290,7 +290,7 @@ of both accounts refresh; `409 draft_account_locked` restores the choice. `draft
 `src/features/search`. The client has no query parser: the text in the box is sent as `q` to
 `GET /threads` and the server parses it. The operators (`from:`, `to:`, `subject:`, `label:`,
 `in:`, `is:`, `has:`, `before:`/`after:`, `older_than:`, `larger:`, `OR`, `-`, brackets, phrases…)
-are described in the [silo-server README](https://github.com/silopost/silo-server#api-behaviour)
+are described in the [marshmail-server README](https://github.com/marshmail/marshmail-server#api-behaviour)
 and in `api/openapi.yaml`.
 
 - `SearchBox`: a combobox (`aria-autocomplete="list"`, a listbox grouped as Recent / Contacts /
@@ -371,7 +371,7 @@ and in `api/openapi.yaml`.
   Sign out; the badge on the avatar sums the other accounts' unread threads. Choosing an account
   opens `/u/<position>/<view>` (system views are kept, a user label falls back to `inbox`) and
   stores `PATCH /settings {activeAccountId}`; `g 1`…`g 9` do the same for the n-th account.
-  `document.title` follows the tab's account (for example `Inbox (3) – dev1@silo.test – Silo`),
+  `document.title` follows the tab's account (for example `Inbox (3) – dev1@marshmail.test – Marshmail`),
   and the favicon shows the same count as a Gmail-style red badge (`src/lib/favicon.ts`: the
   `public/icons/icon.svg` icon with the badge as an SVG data URL in the `href` of
   `<link rel="icon">`, `99+` above 99); 0 unread, sign-out and the sign-in page show the plain icon.
@@ -414,10 +414,10 @@ totpCode}` again (the password stays in component state only). Every `401` shows
 
 ### PWA and offline
 
-`vite-plugin-pwa` with `injectManifest` and `src/sw.ts`: `manifest.webmanifest` (Silo, standalone,
-icons 192/512, maskable, SVG; the PNGs are rasterised from `public/icons/icon.svg` (`silo/docs/brand-icon.svg` without the root `width`/`height`) by
+`vite-plugin-pwa` with `injectManifest` and `src/sw.ts`: `manifest.webmanifest` (Marshmail, standalone,
+icons 192/512, maskable, SVG; the PNGs are rasterised from `public/icons/icon.svg` (`marshmail/docs/brand-icon.svg` without the root `width`/`height`) by
 `npm run gen:icons`) and a precache of the build with `index.html` for every SPA route (never
-`/api/*`). The runtime cache `silo-api-v1` is `NetworkFirst` with a 3 s timeout, 200 entries and 7
+`/api/*`). The runtime cache `marshmail-api-v1` is `NetworkFirst` with a 3 s timeout, 200 entries and 7
 days, for `GET /threads`, `/threads/{id}`, `/labels` and `/messages/{id}/html` only
 (`src/pwa/cacheRules.ts`, unit-tested): never the session, `/meta`, `/events` or a mutation.
 Queries run with `networkMode: "offlineFirst"` so that the worker can answer offline; mutations
@@ -485,13 +485,13 @@ replace the browser APIs.
 
 ## End-to-end tests
 
-`e2e/` holds Playwright tests that run against a real backend (silo-server, Postgres and
-docker-mailserver from the `silo` repository) and check the mail server's state over IMAP
+`e2e/` holds Playwright tests that run against a real backend (marshmail-server, Postgres and
+docker-mailserver from the `marshmail` repository) and check the mail server's state over IMAP
 (`imapflow`), as a second client would.
 
 ```sh
-# in ../silo: backend, mail server and sample mail (once)
-scripts/dev-up.sh postgres mailserver silo-server
+# in ../marshmail: backend, mail server and sample mail (once)
+scripts/dev-up.sh postgres mailserver marshmail-server
 scripts/seed-mail.sh --all
 # here
 npx playwright install chromium   # once
@@ -500,76 +500,76 @@ npm run e2e -- --grep-invert @slow   # skip the tests that wait 2–4 minutes
 ```
 
 `npm run e2e` builds the app and serves it with `vite preview` on port 5180, proxying `/api` to
-silo-server. Tests run one at a time on the shared dev mailboxes; each marks its mail with a unique
+marshmail-server. Tests run one at a time on the shared dev mailboxes; each marks its mail with a unique
 tag in the subject and deletes it afterwards. Labels, filters and settings changed by a test are
 removed or restored afterwards through the API (`e2e/support/api.ts`, a bearer session).
 Measurements are printed as `[measure]` lines. In CI the `e2e` job runs on demand
 (`workflow_dispatch`).
 
-| Variable                                          | Default                                  | Description                                                                    |
-| ------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------ |
-| `SILO_E2E_WEB_PORT`                               | `5180`                                   | Port of `vite preview`                                                         |
-| `SILO_E2E_WEB_URL`                                | `http://localhost:$SILO_E2E_WEB_PORT`    | Test an already running instance instead of building one                       |
-| `SILO_E2E_API`                                    | `http://localhost:$SILO_DEV_SERVER_PORT` | silo-server URL for the proxy and the API helpers                              |
-| `SILO_DIR`                                        | `../silo`                                | Checkout of the `silo` repository; `SILO_DEV_*` ports are read from its `.env` |
-| `SILO_DEV_SERVER_PORT`, `SILO_DEV_IMAP_PORT`      | from `silo/.env` (`8080`, `1143`)        | Ports of the dev stack                                                         |
-| `SILO_E2E_IMAP_HOST`                              | `localhost`                              | IMAP host for the server-side checks                                           |
-| `SILO_UNDO_WINDOW`                                | `10s`                                    | Must match the server's undo window (set `1s` on a server started with it)     |
-| `SILO_E2E_BULK_THREADS`                           | `5000`                                   | Size of the large-list corpus appended once to `dev3@silo.test`                |
-| `SILO_E2E_ADMIN_EMAIL`, `SILO_E2E_ADMIN_PASSWORD` | `admin@silo.test`, `admin-e2e-password`  | First admin for `local-auth.e2e.ts`                                            |
+| Variable                                                    | Default                                       | Description                                                                              |
+| ----------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `MARSHMAIL_E2E_WEB_PORT`                                    | `5180`                                        | Port of `vite preview`                                                                   |
+| `MARSHMAIL_E2E_WEB_URL`                                     | `http://localhost:$MARSHMAIL_E2E_WEB_PORT`    | Test an already running instance instead of building one                                 |
+| `MARSHMAIL_E2E_API`                                         | `http://localhost:$MARSHMAIL_DEV_SERVER_PORT` | marshmail-server URL for the proxy and the API helpers                                   |
+| `MARSHMAIL_DIR`                                             | `../marshmail`                                | Checkout of the `marshmail` repository; `MARSHMAIL_DEV_*` ports are read from its `.env` |
+| `MARSHMAIL_DEV_SERVER_PORT`, `MARSHMAIL_DEV_IMAP_PORT`      | from `marshmail/.env` (`8080`, `1143`)        | Ports of the dev stack                                                                   |
+| `MARSHMAIL_E2E_IMAP_HOST`                                   | `localhost`                                   | IMAP host for the server-side checks                                                     |
+| `MARSHMAIL_UNDO_WINDOW`                                     | `10s`                                         | Must match the server's undo window (set `1s` on a server started with it)               |
+| `MARSHMAIL_E2E_BULK_THREADS`                                | `5000`                                        | Size of the large-list corpus appended once to `dev3@marshmail.test`                     |
+| `MARSHMAIL_E2E_ADMIN_EMAIL`, `MARSHMAIL_E2E_ADMIN_PASSWORD` | `admin@marshmail.test`, `admin-e2e-password`  | First admin for `local-auth.e2e.ts`                                                      |
 
-| File                                                                  | Checks                                                                                                                                                                                                                                   |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `reply.e2e.ts`, `archive.e2e.ts`, `undo-send.e2e.ts`, `drafts.e2e.ts` | reply delivered with `In-Reply-To`/`References`; archive and its undo; undo send; drafts in the server's Drafts folder                                                                                                                   |
-| `draft-marker.e2e.ts`                                                 | a started reply shows a red `Draft` on its row until it is discarded; the favicon carries the unread badge                                                                                                                               |
-| `offline.e2e.ts`                                                      | the mail server going offline (stops and starts the `mailserver` container)                                                                                                                                                              |
-| `large-list.e2e.ts`                                                   | a 5000-thread list paged by 50 (Older / Newer, a thread returns to its page) without long tasks                                                                                                                                          |
-| `xss.e2e.ts`, `a11y.e2e.ts`, `shortcuts.e2e.ts`                       | hostile HTML, axe (`@axe-core/playwright`), keyboard shortcuts                                                                                                                                                                           |
-| `search.e2e.ts`                                                       | `from:`, `has:attachment`, `is:unread`, `subject:`, words, `-word`, `OR`, `label:` on mail seeded over IMAP; history and contact suggestions, chips, the advanced search, `422` for a stray `)`, the indexing banner when shown          |
-| `snooze.e2e.ts`                                                       | snooze "in a minute": in `Snoozed` on the server and not in INBOX, back in INBOX without `\Seen` within 90 s and on top of the list (`@slow`); undo, the Snoozed view and wake now                                                       |
-| `filters.e2e.ts`                                                      | `from:x` → skip the Inbox + label Y: a new message lands in Archive with the keyword Y; an older one only after saving with apply                                                                                                        |
-| `schedule-send.e2e.ts`                                                | a message scheduled about 2 minutes ahead is in no folder of the sender nor in the recipient's INBOX before its time and arrives within ±30 s (`@slow`); the Scheduled view and cancel send                                              |
-| `labels-keywords.e2e.ts`                                              | a label from Silo is a keyword on the server; a keyword stored by another client is a label on the row within 5 s                                                                                                                        |
-| `settings.e2e.ts`                                                     | density, undo-send period, time zone and signature survive a reload; shortcuts off stop `e`                                                                                                                                              |
-| `theme.e2e.ts`                                                        | a theme tile applies at once, survives a reload and a sign-out (the sign-in page keeps it) and reaches a second session through `settings.updated`                                                                                       |
-| `multi-account.e2e.ts`                                                | dev1 adds `dev2@silo.test` (discovery, connection test, axe on the dialog); the switcher shows both accounts with unread counts; `g 1`/`g 2`; a message from dev2 reaches `dev3@` with `From: dev2@` and its copy is in dev2's Sent only |
-| `pwa.e2e.ts`                                                          | service worker and manifest; after going offline, a reload shows the shell, the cached list and thread body and the offline banner                                                                                                       |
-| `local-auth.e2e.ts`                                                   | mode `local`: TOTP on, sign-in with a code, a user created in Administration signs in with the temporary password, adds `dev1@silo.test` and sees its INBOX; cleanup with a backup code                                                  |
+| File                                                                  | Checks                                                                                                                                                                                                                                        |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `reply.e2e.ts`, `archive.e2e.ts`, `undo-send.e2e.ts`, `drafts.e2e.ts` | reply delivered with `In-Reply-To`/`References`; archive and its undo; undo send; drafts in the server's Drafts folder                                                                                                                        |
+| `draft-marker.e2e.ts`                                                 | a started reply shows a red `Draft` on its row until it is discarded; the favicon carries the unread badge                                                                                                                                    |
+| `offline.e2e.ts`                                                      | the mail server going offline (stops and starts the `mailserver` container)                                                                                                                                                                   |
+| `large-list.e2e.ts`                                                   | a 5000-thread list paged by 50 (Older / Newer, a thread returns to its page) without long tasks                                                                                                                                               |
+| `xss.e2e.ts`, `a11y.e2e.ts`, `shortcuts.e2e.ts`                       | hostile HTML, axe (`@axe-core/playwright`), keyboard shortcuts                                                                                                                                                                                |
+| `search.e2e.ts`                                                       | `from:`, `has:attachment`, `is:unread`, `subject:`, words, `-word`, `OR`, `label:` on mail seeded over IMAP; history and contact suggestions, chips, the advanced search, `422` for a stray `)`, the indexing banner when shown               |
+| `snooze.e2e.ts`                                                       | snooze "in a minute": in `Snoozed` on the server and not in INBOX, back in INBOX without `\Seen` within 90 s and on top of the list (`@slow`); undo, the Snoozed view and wake now                                                            |
+| `filters.e2e.ts`                                                      | `from:x` → skip the Inbox + label Y: a new message lands in Archive with the keyword Y; an older one only after saving with apply                                                                                                             |
+| `schedule-send.e2e.ts`                                                | a message scheduled about 2 minutes ahead is in no folder of the sender nor in the recipient's INBOX before its time and arrives within ±30 s (`@slow`); the Scheduled view and cancel send                                                   |
+| `labels-keywords.e2e.ts`                                              | a label from Marshmail is a keyword on the server; a keyword stored by another client is a label on the row within 5 s                                                                                                                        |
+| `settings.e2e.ts`                                                     | density, undo-send period, time zone and signature survive a reload; shortcuts off stop `e`                                                                                                                                                   |
+| `theme.e2e.ts`                                                        | a theme tile applies at once, survives a reload and a sign-out (the sign-in page keeps it) and reaches a second session through `settings.updated`                                                                                            |
+| `multi-account.e2e.ts`                                                | dev1 adds `dev2@marshmail.test` (discovery, connection test, axe on the dialog); the switcher shows both accounts with unread counts; `g 1`/`g 2`; a message from dev2 reaches `dev3@` with `From: dev2@` and its copy is in dev2's Sent only |
+| `pwa.e2e.ts`                                                          | service worker and manifest; after going offline, a reload shows the shell, the cached list and thread body and the offline banner                                                                                                            |
+| `local-auth.e2e.ts`                                                   | mode `local`: TOTP on, sign-in with a code, a user created in Administration signs in with the temporary password, adds `dev1@marshmail.test` and sees its INBOX; cleanup with a backup code                                                  |
 
-`multi-account` and `pwa` run on the dev stack or on the `silo-bt` stack of the `silo` repository:
+`multi-account` and `pwa` run on the dev stack or on the `marshmail-bt` stack of the `marshmail` repository:
 
 ```sh
-# in silo
-docker compose -p silo-bt -f docker-compose.backup-test.yml up -d --build
-SILO_COMPOSE_FILE=docker-compose.backup-test.yml scripts/seed-mail.sh
-SILO_COMPOSE_FILE=docker-compose.backup-test.yml scripts/seed-mail.sh --to dev2@silo.test
-# in silo-web
-SILO_E2E_API=http://localhost:18080 SILO_DEV_IMAP_PORT=11143 SILO_E2E_WEB_PORT=15180 \
-  SILO_UNDO_WINDOW=1s npm run e2e -- multi-account
-# in silo, afterwards
-docker compose -p silo-bt -f docker-compose.backup-test.yml down -v
+# in marshmail
+docker compose -p marshmail-bt -f docker-compose.backup-test.yml up -d --build
+MARSHMAIL_COMPOSE_FILE=docker-compose.backup-test.yml scripts/seed-mail.sh
+MARSHMAIL_COMPOSE_FILE=docker-compose.backup-test.yml scripts/seed-mail.sh --to dev2@marshmail.test
+# in marshmail-web
+MARSHMAIL_E2E_API=http://localhost:18080 MARSHMAIL_DEV_IMAP_PORT=11143 MARSHMAIL_E2E_WEB_PORT=15180 \
+  MARSHMAIL_UNDO_WINDOW=1s npm run e2e -- multi-account
+# in marshmail, afterwards
+docker compose -p marshmail-bt -f docker-compose.backup-test.yml down -v
 ```
 
-`local-auth` needs silo-server in mode `local` and a first admin, on a fresh database
-(`dev1@silo.test` must not belong to a user of mode `imap`):
+`local-auth` needs marshmail-server in mode `local` and a first admin, on a fresh database
+(`dev1@marshmail.test` must not belong to a user of mode `imap`):
 
 ```sh
-# in silo
-docker compose -p silo-bt -f docker-compose.backup-test.yml -f docker-compose.local-auth.yml up -d --build
-echo 'admin-e2e-password' | docker compose -p silo-bt -f docker-compose.backup-test.yml \
-  -f docker-compose.local-auth.yml exec -T silo-server /silo-server user add \
-  --email admin@silo.test --admin --password-stdin
-SILO_COMPOSE_FILE=docker-compose.backup-test.yml scripts/seed-mail.sh
-# in silo-web
-SILO_E2E_API=http://localhost:18080 SILO_DEV_IMAP_PORT=11143 SILO_E2E_WEB_PORT=15180 npm run e2e -- local-auth
-# in silo, afterwards
-docker compose -p silo-bt -f docker-compose.backup-test.yml -f docker-compose.local-auth.yml down -v
+# in marshmail
+docker compose -p marshmail-bt -f docker-compose.backup-test.yml -f docker-compose.local-auth.yml up -d --build
+echo 'admin-e2e-password' | docker compose -p marshmail-bt -f docker-compose.backup-test.yml \
+  -f docker-compose.local-auth.yml exec -T marshmail-server /marshmail-server user add \
+  --email admin@marshmail.test --admin --password-stdin
+MARSHMAIL_COMPOSE_FILE=docker-compose.backup-test.yml scripts/seed-mail.sh
+# in marshmail-web
+MARSHMAIL_E2E_API=http://localhost:18080 MARSHMAIL_DEV_IMAP_PORT=11143 MARSHMAIL_E2E_WEB_PORT=15180 npm run e2e -- local-auth
+# in marshmail, afterwards
+docker compose -p marshmail-bt -f docker-compose.backup-test.yml -f docker-compose.local-auth.yml down -v
 ```
 
 Notes:
 
 - The `local_only` / `partial` keyword warnings are not exercised end to end (they need a server
-  without keywords or a folder with 26 keywords; silo-server covers them against Dovecot).
+  without keywords or a folder with 26 keywords; marshmail-server covers them against Dovecot).
 - Dovecot may keep keywords in a maildir folder's keyword list after the messages are gone, so many
   runs against the same dev mailbox can reach the 26-keyword limit; recreate the dev mail server
   volume when labels start showing `partial`.
@@ -579,24 +579,24 @@ Notes:
 ## API contract
 
 Types in `src/api/schema.d.ts` are generated by `openapi-typescript` from `api/openapi.yaml` of
-[`silo-server`](https://github.com/silopost/silo-server) and committed. The server release this
-build targets is declared in `package.json` as `silo.serverRef` (a git tag or branch; currently
-`v0.11.1`).
+[`marshmail-server`](https://github.com/marshmail/marshmail-server) and committed. The server release this
+build targets is declared in `package.json` as `marshmail.serverRef` (a git tag, branch or commit; currently
+the commit `ee2d681`).
 
 ```sh
-npm run gen:api                          # fetch the file at silo.serverRef
+npm run gen:api                          # fetch the file at marshmail.serverRef
 npm run gen:api -- --server-ref v0.4.0   # fetch from another ref
-npm run gen:api -- --local               # read ../silo-server/api/openapi.yaml
+npm run gen:api -- --local               # read ../marshmail-server/api/openapi.yaml
 npm run gen:api -- --local path/to/openapi.yaml
 ```
 
-After changing `silo.serverRef`, regenerate and commit the schema. The `api-contract` CI job checks
-out `silo-server` at that ref, regenerates the schema and fails on any diff; until
-`silopost/silo-server` is public, that job is expected to fail at the checkout step.
+After changing `marshmail.serverRef`, regenerate and commit the schema. The `api-contract` CI job checks
+out `marshmail-server` at that ref, regenerates the schema and fails on any diff; until
+`marshmail/marshmail-server` is public, that job is expected to fail at the checkout step.
 
 ## Status and roadmap
 
-`silo-web` 0.9.2 covers the 1.0 scope of the web client and is verified by the unit tests and the
+`marshmail-web` 0.9.2 covers the 1.0 scope of the web client and is verified by the unit tests and the
 Playwright suite above. Known gaps:
 
 - No folder role mapping UI (`PUT /accounts/{id}/folders` exists on the server).
@@ -606,7 +606,7 @@ Playwright suite above. Known gaps:
 ## Contributing
 
 The main contribution guide lives in the
-[`silo` repository](https://github.com/silopost/silo/blob/main/CONTRIBUTING.md); a short summary is
+[`marshmail` repository](https://github.com/marshmail/marshmail/blob/main/CONTRIBUTING.md); a short summary is
 in [CONTRIBUTING.md](CONTRIBUTING.md). Use Conventional Commits, run
 `npm run lint && npm test` before opening a pull request (CI also runs `typecheck`, `format:check`
 and `build`), keep PRs focused and describe the user-visible change. New UI strings go into

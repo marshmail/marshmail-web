@@ -8,7 +8,7 @@ const problem = (status: number, code: string) =>
   HttpResponse.json({ status, code, title: code }, { status });
 
 /**
- * /admin/* of silo-server (plan 5.1) for msw: users, accounts and jobs. The signed-in user of
+ * /admin/* of marshmail-server (plan 5.1) for msw: users, accounts and jobs. The signed-in user of
  * createMockMail (u_1) is an admin unless `forbidden` is set (every call answers 403).
  */
 export function createAdminMock(mail: MockMail) {
@@ -18,7 +18,7 @@ export function createAdminMock(mail: MockMail) {
     users: [
       {
         id: "u_1",
-        email: "dev1@silo.test",
+        email: "dev1@marshmail.test",
         displayName: "Dev One",
         isAdmin: true,
         disabled: false,
@@ -27,7 +27,7 @@ export function createAdminMock(mail: MockMail) {
         accounts: [
           {
             id: "acc_1",
-            email: "dev1@silo.test",
+            email: "dev1@marshmail.test",
             state: "live",
             lastSyncAt: "2026-11-05T09:00:00Z",
             error: null,
@@ -36,7 +36,7 @@ export function createAdminMock(mail: MockMail) {
       },
       {
         id: "u_2",
-        email: "ala@silo.test",
+        email: "ala@marshmail.test",
         displayName: "Ala",
         isAdmin: false,
         disabled: false,
@@ -57,10 +57,10 @@ export function createAdminMock(mail: MockMail) {
       {
         id: "acc_1",
         userId: "u_1",
-        userEmail: "dev1@silo.test",
-        email: "dev1@silo.test",
+        userEmail: "dev1@marshmail.test",
+        email: "dev1@marshmail.test",
         displayName: "Dev One",
-        imapHost: "mail.silo.test",
+        imapHost: "mail.marshmail.test",
         authType: "password",
         state: "live",
         lastSyncAt: "2026-11-05T09:00:00Z",
@@ -72,7 +72,7 @@ export function createAdminMock(mail: MockMail) {
       {
         id: "acc_2",
         userId: "u_2",
-        userEmail: "ala@silo.test",
+        userEmail: "ala@marshmail.test",
         email: "ala@example.com",
         displayName: "",
         imapHost: "imap.example.com",

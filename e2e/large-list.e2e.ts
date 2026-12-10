@@ -9,7 +9,7 @@ import { accounts } from "./support/env";
  * and a thread opened on a page returns to that page. The corpus lives in dev3@ (APPENDed once by
  * ensureBulkInbox, then kept).
  */
-const COUNT = Number(process.env.SILO_E2E_BULK_THREADS ?? 5000);
+const COUNT = Number(process.env.MARSHMAIL_E2E_BULK_THREADS ?? 5000);
 const PAGE = 50;
 const PAGES = 20;
 const { dev3 } = accounts;

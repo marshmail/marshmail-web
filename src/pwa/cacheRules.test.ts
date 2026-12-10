@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isAppNavigation, isCacheableApiRequest } from "./cacheRules";
 
-const origin = "https://silo.example.com";
+const origin = "https://marshmail.example.com";
 const cacheable = (path: string, method = "GET", base = origin) =>
   isCacheableApiRequest(new URL(path, base), method, origin);
 

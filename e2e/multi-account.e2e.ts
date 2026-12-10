@@ -84,10 +84,10 @@ test("two accounts: add, switch, counts, send from the second", async ({ page })
   await expect(rowOf(page, `${tag} do dev2`)).toBeVisible({ timeout: 60_000 });
 
   // AccountSwitcher: both accounts with their own unread counts.
-  await page.getByRole("button", { name: /^Account: dev2@silo\.test/ }).click();
+  await page.getByRole("button", { name: /^Account: dev2@marshmail\.test/ }).click();
   const menu = page.getByRole("menu");
-  const item1 = menu.getByRole("menuitemradio", { name: /^dev1@silo\.test, / });
-  const item2 = menu.getByRole("menuitemradio", { name: /^dev2@silo\.test, / });
+  const item1 = menu.getByRole("menuitemradio", { name: /^dev1@marshmail\.test, / });
+  const item2 = menu.getByRole("menuitemradio", { name: /^dev2@marshmail\.test, / });
   await expect(item1).toBeVisible();
   await expect(item2).toHaveAttribute("aria-label", /\d+ unread/);
   await expect(item2).toHaveAttribute("aria-checked", "true");
@@ -103,7 +103,7 @@ test("two accounts: add, switch, counts, send from the second", async ({ page })
   await expect(page).toHaveURL(/\/u\/0\/inbox$/);
   await expect(rowOf(page, `${tag} do dev2`)).toHaveCount(0);
   await expect(
-    page.getByRole("button", { name: /^Account: dev1@silo\.test, .*in other accounts/ }),
+    page.getByRole("button", { name: /^Account: dev1@marshmail\.test, .*in other accounts/ }),
   ).toBeVisible();
   await page.keyboard.press("g");
   await page.keyboard.press("2");

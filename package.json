@@ -1,5 +1,5 @@
 {
-  "name": "silo-web",
+  "name": "marshmail-web",
   "private": true,
   "version": "0.9.2",
   "type": "module",
@@ -90,7 +90,7 @@
       "typescript": "$typescript"
     }
   },
-  "silo": {
-    "serverRef": "v0.11.1"
+  "marshmail": {
+    "serverRef": "ee2d681c6282bd04724a502b867a392c8a7a2a70"
   }
 }

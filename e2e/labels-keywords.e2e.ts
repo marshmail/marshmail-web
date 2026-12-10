@@ -12,8 +12,8 @@ import {
 } from "./support/imap";
 
 /**
- * DoD Faza 4, labels as IMAP keywords: "Etykieta nadana w Silo jest widoczna jako tag
- * w Thunderbirdzie (keyword); tag nadany w Thunderbirdzie pojawia się jako etykieta w Silo < 5 s
+ * DoD Faza 4, labels as IMAP keywords: "Etykieta nadana w Marshmail jest widoczna jako tag
+ * w Thunderbirdzie (keyword); tag nadany w Thunderbirdzie pojawia się jako etykieta w Marshmail < 5 s
  * (INBOX)". The second IMAP client stands in for Thunderbird (its tags are keywords).
  *
  * Label names are letters and digits only, so the keyword equals the name (plan 3.7 slug, no
@@ -22,11 +22,11 @@ import {
  * Not covered here: the `local_only` / `partial` warnings. They need a server without keywords
  * or a maildir folder with 26 keywords already in use; the dev mailserver keeps keywords and
  * a test must not fill dev1@'s INBOX keyword table (it is not cleaned by deleting messages).
- * silo-server covers both with Dovecot in its integration tests; the UI with vitest (msw).
+ * marshmail-server covers both with Dovecot in its integration tests; the UI with vitest (msw).
  */
 const tag = runTag("keywords");
 const uniq = Math.random().toString(36).slice(2, 8);
-const fromSilo = `Kw${uniq}`;
+const fromMarshmail = `Kw${uniq}`;
 const fromOther = `E2eTag${uniq}`;
 const { dev1 } = accounts;
 
@@ -35,8 +35,8 @@ test.afterAll(async () => {
   await deleteTagged(dev1, tag);
 });
 
-test("a label from Silo is a keyword on the server", async ({ page }) => {
-  const subject = `${tag} z Silo`;
+test("a label from Marshmail is a keyword on the server", async ({ page }) => {
+  const subject = `${tag} z Marshmail`;
   await appendMessage(dev1, "inbox", {
     from: "Etykiety <et@example.com>",
     to: dev1.email,
@@ -51,19 +51,23 @@ test("a label from Silo is a keyword on the server", async ({ page }) => {
   await page.keyboard.press("l");
   const labels = page.getByRole("dialog", { name: "Label as" });
   await expect(labels).toBeVisible();
-  await labels.getByRole("textbox", { name: "New label" }).fill(fromSilo);
+  await labels.getByRole("textbox", { name: "New label" }).fill(fromMarshmail);
   await labels.getByRole("button", { name: "Create" }).click();
   await page.keyboard.press("Escape");
-  await expect(row.getByText(fromSilo)).toBeVisible();
+  await expect(row.getByText(fromMarshmail)).toBeVisible();
 
   // Flags are written back at once (no undo window for keywords).
   const { messages } = await waitForMessage(dev1, "inbox", subject, 20_000, (m) =>
-    hasKeyword(m.flags, fromSilo),
+    hasKeyword(m.flags, fromMarshmail),
   );
-  expect(messages[0]!.flags.some((f) => f.toLowerCase() === fromSilo.toLowerCase())).toBe(true);
+  expect(messages[0]!.flags.some((f) => f.toLowerCase() === fromMarshmail.toLowerCase())).toBe(
+    true,
+  );
 });
 
-test("a tag from another client becomes a label in Silo within 5 s (INBOX)", async ({ page }) => {
+test("a tag from another client becomes a label in Marshmail within 5 s (INBOX)", async ({
+  page,
+}) => {
   const subject = `${tag} z innego klienta`;
   await appendMessage(dev1, "inbox", {
     from: "Etykiety <et@example.com>",
@@ -84,7 +88,7 @@ test("a tag from another client becomes a label in Silo within 5 s (INBOX)", asy
   test.info().annotations.push({ type: "keyword-to-label-ms", description: String(took) });
   expect(took).toBeLessThan(5_000);
 
-  // It is an ordinary label of Silo now: in LeftNav and in Settings.
+  // It is an ordinary label of Marshmail now: in LeftNav and in Settings.
   await expect(
     page
       .getByRole("navigation", { name: "Main menu" })

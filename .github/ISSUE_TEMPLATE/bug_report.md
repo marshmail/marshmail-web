@@ -13,4 +13,4 @@ labels: bug
 
 **Expected behavior**
 
-**Environment** (browser, OS, silo-web / silo-server version)
+**Environment** (browser, OS, marshmail-web / marshmail-server version)

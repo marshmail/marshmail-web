@@ -4,8 +4,8 @@ import { accounts, e2eEnv } from "./support/env";
 import { appendMessage, deleteTagged, findMessages, runTag, waitForMessage } from "./support/imap";
 
 /**
- * DoD Faza 3: "Archiwizacja w Silo widoczna w Thunderbirdzie" – the row leaves the list at once,
- * the message is in Archive on the server within SILO_UNDO_WINDOW + 2 s, and "Undo" inside the
+ * DoD Faza 3: "Archiwizacja w Marshmail widoczna w Thunderbirdzie" – the row leaves the list at once,
+ * the message is in Archive on the server within MARSHMAIL_UNDO_WINDOW + 2 s, and "Undo" inside the
  * window keeps it in INBOX without any MOVE (same UID, nothing in Archive) and puts the row back
  * at its position.
  */

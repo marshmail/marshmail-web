@@ -69,8 +69,8 @@ it("leaves texts without a trailing quote, or with nothing above it, alone", () 
 // The quote of an HTML original: one verbatim block instead of an editable blockquote.
 const VERBATIM =
   "<p></p><p>On Mon, 2 Nov 2026 at 10:00, Ann wrote:</p>" +
-  '<blockquote class="silo_quote"><table><tbody><tr><td>Old</td></tr></tbody></table></blockquote>';
-const quoteBlock = (e: Editor) => e.view.dom.querySelector("blockquote.silo_quote")!;
+  '<blockquote class="marshmail_quote"><table><tbody><tr><td>Old</td></tr></tbody></table></blockquote>';
+const quoteBlock = (e: Editor) => e.view.dom.querySelector("blockquote.marshmail_quote")!;
 
 it("hides a verbatim quote and its header line behind the toggle, which opens it", () => {
   const e = make(VERBATIM);
@@ -81,6 +81,12 @@ it("hides a verbatim quote and its header line behind the toggle, which opens it
   expect(hidden(e)).toEqual([]);
   // The editor adds a paragraph below the block to type in.
   expect(editorHtml(e)).toBe(`${VERBATIM}<p></p>`);
+});
+
+it("hides the verbatim quote of a draft saved before the rename (silo_quote) too", () => {
+  const e = make(VERBATIM.replace("marshmail_quote", "silo_quote"));
+  expect(hidden(e)).toEqual(["On Mon, 2 Nov 2026 at 10:00, Ann wrote:", ""]);
+  expect(e.view.dom.querySelector("blockquote.silo_quote")).toHaveClass("quote-collapsed");
 });
 
 it("opens a verbatim quote when the selection moves onto it", () => {
@@ -96,6 +102,6 @@ it("opens a verbatim quote when the selection moves onto it", () => {
 it("leaves the verbatim quote of a forward open", () => {
   const forward =
     "<p></p><p>---------- Forwarded message ---------</p>" +
-    '<div class="silo_quote"><p>x</p></div>';
+    '<div class="marshmail_quote"><p>x</p></div>';
   expect(hidden(make(forward))).toEqual([]);
 });

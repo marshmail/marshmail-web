@@ -95,7 +95,7 @@ describe("general settings", () => {
     expect(await screen.findByRole("combobox", { name: "Język" })).toHaveValue("pl");
     expect(screen.getByRole("link", { name: /Odebrane/ })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("pl");
-    expect(localStorage.getItem("silo.language")).toBe("pl");
+    expect(localStorage.getItem("marshmail.language")).toBe("pl");
     await waitFor(() => expect(mail.state.calls.settings).toEqual([{ language: "pl" }]));
     expect(mail.session.settings.language).toBe("pl");
   });
@@ -135,7 +135,7 @@ describe("general settings", () => {
       "content",
       "#131314",
     );
-    expect(localStorage.getItem("silo.theme")).toBe("dark");
+    expect(localStorage.getItem("marshmail.theme")).toBe("dark");
     expect(within(group).getByRole("radio", { name: "Dark" })).toBeChecked();
     await waitFor(() => expect(mail.state.calls.settings).toEqual([{ theme: "dark" }]));
     expect(mail.session.settings.theme).toBe("dark");
@@ -157,7 +157,7 @@ describe("general settings", () => {
     const group = await screen.findByRole("radiogroup", { name: "Theme" });
     await waitFor(() => expect(document.documentElement.dataset.theme).toBe("mint"));
     expect(within(group).getByRole("radio", { name: "Mint" })).toBeChecked();
-    expect(localStorage.getItem("silo.theme")).toBe("mint");
+    expect(localStorage.getItem("marshmail.theme")).toBe("mint");
     await user.click(within(group).getByRole("radio", { name: "Rose" }));
     expect(await screen.findByText("The server rejected this value.")).toBeInTheDocument();
     await waitFor(() => expect(document.documentElement.dataset.theme).toBe("mint"));
@@ -173,11 +173,11 @@ describe("general settings", () => {
       FakeEventSource.latest().emit("settings.updated", { updatedAt: "2026-11-05T10:00:00Z" }),
     );
     await waitFor(() => expect(document.documentElement.dataset.theme).toBe("dark"));
-    expect(localStorage.getItem("silo.theme")).toBe("dark");
+    expect(localStorage.getItem("marshmail.theme")).toBe("dark");
   });
 
   it("keeps the local theme when an older server sends no settings.theme", async () => {
-    localStorage.setItem("silo.theme", "blue");
+    localStorage.setItem("marshmail.theme", "blue");
     setTheme("blue");
     setup("/u/0/settings/general", (m) => {
       delete (m.session.settings as { theme?: string }).theme;
@@ -231,7 +231,7 @@ describe("general settings", () => {
     const win = await screen.findByRole("dialog", { name: "New message" });
     const body = within(win).getByRole("textbox", { name: "Message body" });
     await waitFor(() =>
-      expect(body.querySelector(".silo-signature")).toHaveTextContent("Pozdrawiam, Dev"),
+      expect(body.querySelector(".marshmail-signature")).toHaveTextContent("Pozdrawiam, Dev"),
     );
     expect(mail.state.calls.putDraft).toEqual([]);
   });
@@ -316,7 +316,9 @@ describe("labels", () => {
     const rows = await within(user).findAllByRole("listitem");
     expect(rows.map((r) => r.getAttribute("aria-label"))).toEqual(["Lokalna", "Praca", "Projekty"]);
     expect(rows[2]!.style.paddingLeft).toBe("1.5rem");
-    expect(within(rows[0]!).getByRole("img", { name: /Label only in Silo/ })).toBeInTheDocument();
+    expect(
+      within(rows[0]!).getByRole("img", { name: /Label only in Marshmail/ }),
+    ).toBeInTheDocument();
     // partial: the folder ids are shown by name (sync-status folders; unknown ids as they are).
     expect(
       within(rows[2]!).getByRole("img", { name: "Only local in the folder f_9." }),
@@ -332,7 +334,7 @@ describe("labels", () => {
     });
     expect(
       await screen.findByText(
-        "Labels are stored only in Silo – other mail programs won't see them and they need a Silo backup",
+        "Labels are stored only in Marshmail – other mail programs won't see them and they need a Marshmail backup",
       ),
     ).toBeInTheDocument();
   });
@@ -341,7 +343,7 @@ describe("labels", () => {
     setup("/u/0/inbox", labelsOf);
     const nav = await screen.findByRole("navigation", { name: "Main menu" });
     const link = await within(nav).findByRole("link", { name: /Lokalna/ });
-    expect(within(link).getByRole("img", { name: /Label only in Silo/ })).toBeInTheDocument();
+    expect(within(link).getByRole("img", { name: /Label only in Marshmail/ })).toBeInTheDocument();
   });
 
   it("creates a label with colour and parent, renames it and deletes after confirming", async () => {
@@ -681,11 +683,11 @@ describe("filters", () => {
 describe("accounts", () => {
   it("rebuilds the cache after confirming", async () => {
     const { mail, user } = setup("/u/0/settings/accounts");
-    const row = await screen.findByRole("listitem", { name: "dev1@silo.test" });
+    const row = await screen.findByRole("listitem", { name: "dev1@marshmail.test" });
     expect(await within(row).findByText(/Labels as IMAP keywords: supported/)).toBeInTheDocument();
     await user.click(within(row).getByRole("button", { name: "Rebuild cache" }));
     const confirm = await screen.findByRole("alertdialog", {
-      name: "Rebuild the cache of dev1@silo.test?",
+      name: "Rebuild the cache of dev1@marshmail.test?",
     });
     await user.click(within(confirm).getByRole("button", { name: "Rebuild cache" }));
     expect(await screen.findByText("Cache rebuild started.")).toBeInTheDocument();
@@ -696,7 +698,7 @@ describe("accounts", () => {
     const { user } = setup("/u/0/settings/accounts", (m) => {
       m.state.resyncProblem = { status: 409, code: "rebuild_blocked" };
     });
-    const row = await screen.findByRole("listitem", { name: "dev1@silo.test" });
+    const row = await screen.findByRole("listitem", { name: "dev1@marshmail.test" });
     await user.click(within(row).getByRole("button", { name: "Rebuild cache" }));
     await user.click(
       within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Rebuild cache" }),

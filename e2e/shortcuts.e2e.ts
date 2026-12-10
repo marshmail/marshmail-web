@@ -124,7 +124,7 @@ test("shortcuts from the real keyboard", async ({ page }) => {
  * sequences, Ctrl+Enter and Esc, and the keys that must stay text in compose and the SearchBox.
  */
 test("the remaining shortcuts of plan 6.6", async ({ page }) => {
-  const root = `<${tag}-root@silo.test>`;
+  const root = `<${tag}-root@marshmail.test>`;
   await appendMessage(dev1, "inbox", {
     from: "Skróty <skroty@example.com>",
     to: dev1.email,

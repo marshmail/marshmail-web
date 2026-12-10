@@ -1,7 +1,7 @@
 import type { Session } from "../api/types";
 import { API_CACHE } from "./cacheRules";
 
-const SNAPSHOT_KEY = "silo.offlineSession";
+const SNAPSHOT_KEY = "marshmail.offlineSession";
 
 /**
  * Removes the API answers the service worker kept (sign-out, session expired, sign-in of

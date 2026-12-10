@@ -1,7 +1,7 @@
 import { t } from "../lib/i18n";
 
 /**
- * The Silo mark: the hexagon icon (public/icons/icon.svg) beside the name set in the brand
+ * The Marshmail mark: the hexagon icon (public/icons/icon.svg) beside the name set in the brand
  * font (--font-brand). Sized in em, so the caller's font size scales both. The icon is 1.75x
  * the font size, like the Gmail header (M about 1.8x the wordmark size); the text takes the
  * caller's colour. The mark is symmetric, so the name is simply centred vertically on the icon

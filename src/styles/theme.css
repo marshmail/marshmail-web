@@ -2,7 +2,7 @@
 
 /* Brand wordmark font (src/components/Brand.tsx): Nunito, a rounded geometric sans that echoes the
    rounded flat shapes of the icon. Bundled locally from @fontsource-variable/nunito (no Google
-   Fonts request); only the Latin subset, as it sets just the word "Silo". */
+   Fonts request); only the Latin subset, as it sets just the word "Marshmail". */
 @font-face {
   font-family: "Nunito Variable";
   font-style: normal;
@@ -66,7 +66,7 @@
    tokens above, so every utility (bg-panel, text-ink...) follows. The selectors match any element,
    so the theme tiles of the picker preview a theme by setting data-theme on themselves; the light
    themes therefore first restore the default values (inside a dark page). Keep the ids in step
-   with src/lib/theme.ts and the enum of settings.theme (silo-server). */
+   with src/lib/theme.ts and the enum of settings.theme (marshmail-server). */
 [data-theme="default"],
 [data-theme="soft-gray"],
 [data-theme="blue"],

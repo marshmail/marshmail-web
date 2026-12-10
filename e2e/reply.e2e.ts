@@ -12,8 +12,8 @@ import {
 
 /**
  * DoD Faza 3: sign in → read a thread of the seed → reply → the reply reaches dev2@ (IMAP) with
- * In-Reply-To/References → it is in the thread in Silo and in Sent on the server, once, with no
- * duplicate in Silo → the original has \Answered.
+ * In-Reply-To/References → it is in the thread in Marshmail and in Sent on the server, once, with no
+ * duplicate in Marshmail → the original has \Answered.
  */
 const tag = runTag("reply");
 const { dev1, dev2 } = accounts;
@@ -25,7 +25,7 @@ test.afterAll(async () => {
 
 test("reads a seed thread", async ({ page }) => {
   await login(page, dev1);
-  // seed/mail of silo: "Plan sprintu 47" (a thread of six messages).
+  // seed/mail of marshmail: "Plan sprintu 47" (a thread of six messages).
   await page.getByRole("combobox", { name: "Search mail" }).fill("Plan sprintu 47");
   await page.keyboard.press("Enter");
   const row = page.getByRole("row", { name: /Plan sprintu 47/ }).first();
@@ -41,7 +41,7 @@ test("reads a seed thread", async ({ page }) => {
 test("replies; delivery, headers, Sent copy and \\Answered checked over IMAP", async ({ page }) => {
   // The original comes from dev2@, so that the reply is delivered inside the dev stack.
   const subject = `${tag} Pytanie o termin`;
-  const originalId = `<e2e-reply-${Date.now()}@silo.test>`;
+  const originalId = `<e2e-reply-${Date.now()}@marshmail.test>`;
   await appendMessage(dev1, "inbox", {
     from: `Dev Two <${dev2.email}>`,
     to: dev1.email,
@@ -61,7 +61,7 @@ test("replies; delivery, headers, Sent copy and \\Answered checked over IMAP", a
   const win = page.getByRole("region", { name: `Re: ${subject}` });
   await expect(win).toBeVisible();
   await expect(win.getByRole("list", { name: "Recipients: To" })).toContainText(
-    /Dev Two|dev2@silo\.test/,
+    /Dev Two|dev2@marshmail\.test/,
   );
   // The quote of the original is collapsed behind "⋯" (still in the draft and the message).
   await expect(win.getByRole("button", { name: "Show trimmed content" })).toBeVisible();
@@ -91,7 +91,7 @@ test("replies; delivery, headers, Sent copy and \\Answered checked over IMAP", a
   // \Answered on the original.
   await waitForMessage(dev1, "inbox", subject, 20_000, (m) => m.flags.includes("\\Answered"));
 
-  // In Silo: the thread has the original and the reply, once (the Sent copy was matched).
+  // In Marshmail: the thread has the original and the reply, once (the Sent copy was matched).
   await page.waitForTimeout(3_000);
   await page.reload();
   await expect(page.getByRole("heading", { name: subject })).toBeVisible();

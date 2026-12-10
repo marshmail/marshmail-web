@@ -101,9 +101,9 @@ export function uploadFile(
     const xhr = uploadConfig.createXhr();
     xhr.open("POST", uploadConfig.url);
     xhr.withCredentials = true;
-    xhr.setRequestHeader("X-Silo-Client", clientId);
+    xhr.setRequestHeader("X-Marshmail-Client", clientId);
     const csrf = getCsrfToken();
-    if (csrf) xhr.setRequestHeader("X-Silo-CSRF", csrf);
+    if (csrf) xhr.setRequestHeader("X-Marshmail-CSRF", csrf);
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable && e.total > 0) onProgress(e.loaded / e.total);
     };

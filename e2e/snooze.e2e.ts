@@ -132,7 +132,7 @@ test(
     expect(late).toBeLessThanOrEqual(90_000);
     expect(await findMessages(dev1, "snoozed", subject)).toHaveLength(0);
 
-    // In Silo: unread and on top of the Inbox (sort_at = wake time), above the newer thread.
+    // In Marshmail: unread and on top of the Inbox (sort_at = wake time), above the newer thread.
     await page.goto("/u/0/inbox");
     const row = rowOf(page, subject);
     await expect(row).toBeVisible({ timeout: 15_000 });

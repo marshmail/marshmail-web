@@ -36,7 +36,7 @@ export const usePrefs = create<Prefs>()(
       setPaneSize: (split, size) => set((s) => ({ paneSizes: { ...s.paneSizes, [split]: size } })),
     }),
     {
-      name: "silo.prefs",
+      name: "marshmail.prefs",
       // Local only: the reading pane is a preference of this browser, not a server setting.
       partialize: ({ density, navCollapsed, readingPane, paneSizes }) => ({
         density,

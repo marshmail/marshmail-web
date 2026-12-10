@@ -111,7 +111,7 @@ describe("addresses", () => {
   });
 
   it("flags addresses that cannot be right", () => {
-    expect(isValidEmail("dev2@silo.test")).toBe(true);
+    expect(isValidEmail("dev2@marshmail.test")).toBe(true);
     expect(isValidEmail("root@localhost")).toBe(true);
     expect(isValidEmail("zly-adres")).toBe(false);
     expect(isValidEmail("a b@c.pl")).toBe(false);

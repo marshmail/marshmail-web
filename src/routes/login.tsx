@@ -42,7 +42,7 @@ function ServerVersion() {
 const input = "rounded border border-line px-3 py-2";
 
 /**
- * Sign-in (plan 3.15, 5.1). Mode imap: the mailbox address and password. Mode local: the Silo
+ * Sign-in (plan 3.15, 5.1). Mode imap: the mailbox address and password. Mode local: the Marshmail
  * account; a user with TOTP gets `401 totp_required` after a correct password and a second step
  * asks for the app's 6-digit code or a backup code, sent with the same address and password
  * again. The password lives only in this component's state until the sign-in ends.

@@ -7,7 +7,7 @@ const problem = (status: number, code: string) =>
   HttpResponse.json({ status, code, title: code }, { status });
 
 /**
- * Mode local of silo-server on top of createMockMail (plan 3.15): Silo passwords and TOTP.
+ * Mode local of marshmail-server on top of createMockMail (plan 3.15): Marshmail passwords and TOTP.
  * The valid TOTP code is always `state.totpCode`; backup codes work once.
  */
 export function createLocalMock(mail: MockMail) {
@@ -48,7 +48,7 @@ export function createLocalMock(mail: MockMail) {
         current: false,
         kind: "bearer" as const,
         clientName: "Pixel 8",
-        userAgent: "silo-mobile/0.1",
+        userAgent: "marshmail-mobile/0.1",
         ip: null,
         createdAt: "2026-11-03T08:00:00Z",
         lastSeenAt: "2026-11-03T09:00:00Z",
@@ -101,7 +101,7 @@ export function createLocalMock(mail: MockMail) {
       state.pendingSecret = "JBSWY3DPEHPK3PXP";
       return HttpResponse.json({
         secret: state.pendingSecret,
-        otpauthUrl: `otpauth://totp/Silo:${user.email}?secret=${state.pendingSecret}&issuer=Silo`,
+        otpauthUrl: `otpauth://totp/Marshmail:${user.email}?secret=${state.pendingSecret}&issuer=Marshmail`,
       });
     }),
     http.post("*/api/v1/totp/enable", async ({ request }) => {

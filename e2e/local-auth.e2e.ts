@@ -4,19 +4,19 @@ import { accounts, e2eEnv } from "./support/env";
 import { freshTotp } from "./support/totp";
 
 /**
- * Mode local (plan 3.15, 7 Faza 5) on silo-server with SILO_AUTH_MODE=local
- * (silo/docker-compose.local-auth.yml over the silo-bt stack) and an admin created with
- * `silo-server user add --admin --password-stdin`: the admin turns TOTP on in Security,
+ * Mode local (plan 3.15, 7 Faza 5) on marshmail-server with MARSHMAIL_AUTH_MODE=local
+ * (marshmail/docker-compose.local-auth.yml over the marshmail-bt stack) and an admin created with
+ * `marshmail-server user add --admin --password-stdin`: the admin turns TOTP on in Security,
  * signs in again with a code computed here (RFC 6238), creates a user in Administracja whose
  * temporary password is shown once; that user signs in in a second browser context, adds the
- * mailbox dev1@silo.test (mailserver:143 without TLS) and sees its INBOX. At the end the admin
+ * mailbox dev1@marshmail.test (mailserver:143 without TLS) and sees its INBOX. At the end the admin
  * removes the user and turns TOTP off with a backup code, so the run can be repeated.
  */
 const admin = {
-  email: process.env.SILO_E2E_ADMIN_EMAIL ?? "admin@silo.test",
-  password: process.env.SILO_E2E_ADMIN_PASSWORD ?? "admin-e2e-password",
+  email: process.env.MARSHMAIL_E2E_ADMIN_EMAIL ?? "admin@marshmail.test",
+  password: process.env.MARSHMAIL_E2E_ADMIN_PASSWORD ?? "admin-e2e-password",
 };
-const newUser = `e2e-${Date.now().toString(36)}@silo.test`;
+const newUser = `e2e-${Date.now().toString(36)}@marshmail.test`;
 const { dev1 } = accounts;
 
 /** What the run must undo when it stops half-way: TOTP of the admin and the new user. */
@@ -41,7 +41,7 @@ const axe = async (page: Page, name: string) => {
 
 async function signIn(page: Page, email: string, password: string) {
   await page.goto("/login");
-  await expect(page.getByRole("heading", { name: "Sign in to Silo" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in to Marshmail" })).toBeVisible();
   await page.getByLabel("Email address").fill(email);
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
@@ -88,7 +88,7 @@ test("mode local: TOTP, admin creates a user, the user adds a mailbox", async ({
   await signIn(page, admin.email, admin.password);
   await expect(page).toHaveURL(/\/u\/0\/inbox$/);
   await expect(
-    page.getByRole("heading", { name: "You don't have a mail account in Silo yet" }),
+    page.getByRole("heading", { name: "You don't have a mail account in Marshmail yet" }),
   ).toBeVisible();
 
   await page.goto("/u/0/settings/security");
@@ -152,7 +152,7 @@ test("mode local: TOTP, admin creates a user, the user adds a mailbox", async ({
   await dialog.getByLabel("Email address").fill(dev1.email);
   await dialog.getByLabel("Password").fill(dev1.password);
   await dialog.getByRole("button", { name: "Next" }).click();
-  // Mode local runs the full discovery; silo.test has no public settings.
+  // Mode local runs the full discovery; marshmail.test has no public settings.
   await expect(dialog.getByText(/Settings found|No server settings found/)).toBeVisible({
     timeout: 20_000,
   });

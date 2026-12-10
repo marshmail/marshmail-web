@@ -4,7 +4,7 @@ import { accounts } from "./support/env";
 import { decodedText, deleteTagged, findMessages, runTag, waitForMessage } from "./support/imap";
 
 /**
- * DoD Faza 3: a draft written in Silo is in the server's Drafts folder within 35 s, always as
+ * DoD Faza 3: a draft written in Marshmail is in the server's Drafts folder within 35 s, always as
  * exactly one message; closing the window (syncNow) brings it there within seconds.
  */
 const tag = runTag("drafts");

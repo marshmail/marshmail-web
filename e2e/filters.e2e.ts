@@ -65,7 +65,7 @@ test("from:x → skip the Inbox + label Y, for new mail and after apply", async 
   const item = page.getByRole("listitem", { name: filterName });
   await expect(item).toContainText(`archive, label ${labelY}`);
 
-  // New mail from x: archived with the keyword Y on the server, labelled Y in Silo.
+  // New mail from x: archived with the keyword Y on the server, labelled Y in Marshmail.
   const fresh = `${tag} nowa`;
   await appendMessage(dev1, "inbox", {
     from: `X <${x}>`,

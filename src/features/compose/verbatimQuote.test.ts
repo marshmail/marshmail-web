@@ -26,17 +26,33 @@ const make = (content: unknown, extensions: Extensions = [StarterKit, Image, Ver
 // A transactional mail as the server quotes it: a table layout written on one line, a scoped
 // style sheet, inline styles, colours and a cid: picture.
 const ORIGINAL =
-  "<style>.silo_quote td{font-family:Arial}</style>" +
+  "<style>.marshmail_quote td{font-family:Arial}</style>" +
   '<table width="600" style="background:#f4f4f4"><tbody><tr>' +
   '<td style="color:#333">Order <b>#12</b> <span style="color:#e4572e">shipped</span></td>' +
   '<td><img src="cid:logo@x" alt="Logo" width="80"></td></tr>' +
   '<tr><td colspan="2"><font color="#888">Thanks</font><br>Shop</td></tr></tbody></table>';
 const HEADER = "<p></p><p>On Wed, 2 Dec 2026 at 00:00, Shop wrote:</p>";
 const STYLE = "margin:0 0 0 .8ex;border-left:1px solid #ccc;padding-left:1ex";
-const REPLY = `${HEADER}<blockquote class="silo_quote" style="${STYLE}">${ORIGINAL}</blockquote>`;
+const REPLY = `${HEADER}<blockquote class="marshmail_quote" style="${STYLE}">${ORIGINAL}</blockquote>`;
 const FORWARD =
   "<p></p><p>---------- Forwarded message ---------<br>From: Shop</p>" +
-  `<div class="silo_quote">${ORIGINAL}</div>`;
+  `<div class="marshmail_quote">${ORIGINAL}</div>`;
+
+// Drafts saved before the rename carry silo_quote, and the style sheet scoped to it.
+const LEGACY_REPLY = REPLY.replaceAll("marshmail_quote", "silo_quote");
+const LEGACY_FORWARD = FORWARD.replaceAll("marshmail_quote", "silo_quote");
+
+it("recognises and keeps the quote of a draft saved before the rename (silo_quote)", () => {
+  for (const html of [LEGACY_REPLY, LEGACY_FORWARD]) {
+    const e = make(html);
+    expect(e.state.doc.child(2).type.name).toBe("verbatimQuote");
+    // Written back unchanged, its scoped style sheet still matching the class.
+    expect(editorHtml(e)).toBe(html);
+    expect(editorHtml(make(editorHtml(e)))).toBe(html);
+    expect(editorHtml(make(e.getJSON()))).toBe(html);
+  }
+  expect(make(LEGACY_REPLY).view.dom.querySelector("blockquote.silo_quote")).not.toBeNull();
+});
 
 it("without the verbatim node the editor flattens a table-layout quote (the reported bug)", () => {
   const e = make(REPLY, [StarterKit, Image]);
@@ -56,7 +72,7 @@ it("keeps the quote unchanged through the editor's JSON", () => {
   const json = make(REPLY).getJSON();
   expect(JSON.parse(JSON.stringify(json)).content[2]).toEqual({
     type: "verbatimQuote",
-    attrs: { tag: "blockquote", style: STYLE, html: ORIGINAL },
+    attrs: { tag: "blockquote", style: STYLE, html: ORIGINAL, cls: "marshmail_quote" },
   });
   expect(editorHtml(make(json))).toBe(REPLY);
 });
@@ -76,7 +92,7 @@ it("leaves the quote of a text original an editable blockquote", () => {
 
 it("shows only an empty block outside the compose editor, never the quoted HTML itself", () => {
   const e = make(REPLY);
-  const block = e.view.dom.querySelector("blockquote.silo_quote")!;
+  const block = e.view.dom.querySelector("blockquote.marshmail_quote")!;
   expect(block).not.toBeNull();
   expect(block.innerHTML).toBe("");
   expect(e.view.dom.querySelector("table, img")).toBeNull();
@@ -127,7 +143,7 @@ it("collapses with the reply behind the toggle; a forward stays open", () => {
   const hidden = e.view.dom.querySelectorAll(".quote-collapsed");
   expect(Array.from(hidden).map((n) => n.className)).toEqual([
     "quote-collapsed",
-    "silo_quote quote-collapsed",
+    "marshmail_quote quote-collapsed",
   ]);
   expect(editorHtml(e)).toBe(REPLY);
   const fwd = make(FORWARD, [StarterKit, Image, VerbatimQuote, CollapsedQuote]);

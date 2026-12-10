@@ -5,7 +5,10 @@
  */
 
 /** Cache Storage name of the API answers; cleared on sign-out and session loss. */
-export const API_CACHE = "silo-api-v1";
+export const API_CACHE = "marshmail-api-v1";
+
+/** The API cache of the versions before the rename; deleted when the new service worker activates. */
+export const LEGACY_API_CACHES = ["silo-api-v1"];
 
 /** Entries kept in API_CACHE (lists, threads, bodies together) and their age limit. */
 export const API_CACHE_MAX_ENTRIES = 200;

@@ -13,7 +13,7 @@ import { closeInline, openDraft, openLoaded } from "./session";
 let creating = false;
 
 /**
- * The signature of the settings goes into a new draft as a div.silo-signature under the first
+ * The signature of the settings goes into a new draft as a div.marshmail-signature under the first
  * (empty) paragraph, above the quote of a reply (plan 5.1 /settings). Text only: the draft is
  * saved with it once the user edits.
  */
@@ -26,7 +26,7 @@ function withSignature(qc: QueryClient, d: Draft): Draft {
   const rest = d.bodyHtml.replace(/^<p><\/p>/, "");
   return {
     ...d,
-    bodyHtml: `<p></p><div class="silo-signature">${signature}</div>${rest}`,
+    bodyHtml: `<p></p><div class="marshmail-signature">${signature}</div>${rest}`,
   };
 }
 

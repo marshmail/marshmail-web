@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 import type { Settings } from "../api/types";
 
 /**
- * Colour themes of silo-web: the enum of settings.theme (silo-server), the default first. Each
+ * Colour themes of marshmail-web: the enum of settings.theme (marshmail-server), the default first. Each
  * one is a block of token overrides in src/styles/theme.css, selected by <html data-theme>.
  */
 export const THEMES = [
@@ -46,7 +46,7 @@ export const THEME_COLORS: Record<Theme, string> = {
  * The last theme of this browser. public/theme-boot.js reads it before the first paint (the login
  * screen too), so the page never flashes the default colours.
  */
-export const THEME_STORAGE_KEY = "silo.theme";
+export const THEME_STORAGE_KEY = "marshmail.theme";
 
 export const isTheme = (v: unknown): v is Theme => THEMES.includes(v as Theme);
 

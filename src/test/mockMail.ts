@@ -42,13 +42,13 @@ type FakeProblem = {
   field?: "to" | "cc" | "bcc";
 };
 
-/** A small stateful silo-server for msw: threads with labels, modify, undo, drafts, sending. */
+/** A small stateful marshmail-server for msw: threads with labels, modify, undo, drafts, sending. */
 export function createMockMail() {
   const session: Session = {
     csrfToken: "csrf-1",
     user: {
       id: "u_1",
-      email: "dev1@silo.test",
+      email: "dev1@marshmail.test",
       displayName: "Dev One",
       isAdmin: false,
       totpEnabled: false,
@@ -70,13 +70,13 @@ export function createMockMail() {
     accounts: [
       {
         id: "acc_1",
-        email: "dev1@silo.test",
+        email: "dev1@marshmail.test",
         displayName: "Dev One",
         error: null,
-        imapHost: "mail.silo.test",
+        imapHost: "mail.marshmail.test",
         imapPort: 993,
         imapTls: "implicit",
-        smtpHost: "mail.silo.test",
+        smtpHost: "mail.marshmail.test",
         smtpPort: 587,
         smtpTls: "starttls",
         lastSyncAt: "2026-11-05T09:00:00Z",
@@ -84,7 +84,7 @@ export function createMockMail() {
         authType: "password",
         sentAppend: true,
         state: "live",
-        username: "dev1@silo.test",
+        username: "dev1@marshmail.test",
         position: 0,
       },
     ],
@@ -302,7 +302,7 @@ export function createMockMail() {
     messages: [1, 2].map((m) => ({
       id: `m_${t.id}_${m}`,
       from: { email: `osoba@firma.pl`, name: `Nadawca ${m}` },
-      to: [{ email: "dev1@silo.test", name: "" }],
+      to: [{ email: "dev1@marshmail.test", name: "" }],
       cc: [],
       bcc: [],
       replyTo: { email: "", name: "" },
@@ -625,8 +625,8 @@ export function createMockMail() {
       const d: Discovery = state.discovery ?? {
         email,
         domain: email.split("@")[1] ?? "",
-        imap: { host: "mail.silo.test", port: 993, tls: "implicit" },
-        smtp: { host: "mail.silo.test", port: 587, tls: "starttls" },
+        imap: { host: "mail.marshmail.test", port: 993, tls: "implicit" },
+        smtp: { host: "mail.marshmail.test", port: 587, tls: "starttls" },
         username: email,
         loginFormat: "email",
         source: "default",
@@ -635,10 +635,10 @@ export function createMockMail() {
         params: {
           email,
           username: email,
-          imapHost: "mail.silo.test",
+          imapHost: "mail.marshmail.test",
           imapPort: 993,
           imapTls: "implicit",
-          smtpHost: "mail.silo.test",
+          smtpHost: "mail.marshmail.test",
           smtpPort: 587,
           smtpTls: "starttls",
         },
@@ -708,7 +708,7 @@ export function createMockMail() {
       const a = session.accounts!.find((x) => x.id === params.id);
       return HttpResponse.json({
         id: String(params.id),
-        email: a?.email ?? "dev1@silo.test",
+        email: a?.email ?? "dev1@marshmail.test",
         state: a?.state ?? "live",
         lastSyncAt: "2026-11-05T09:00:00Z",
         error: null,
@@ -919,7 +919,7 @@ export function createMockMail() {
         filename: file.name,
         size: file.size,
         contentType: file.type || "application/octet-stream",
-        cid: inline ? `c${n}@silo` : null,
+        cid: inline ? `c${n}@marshmail` : null,
         inline,
         thumbnail: file.type.startsWith("image/"),
       };
@@ -1043,9 +1043,9 @@ export function createMockMail() {
     const a: Account = {
       ...session.accounts![0]!,
       id: `acc_${n}`,
-      email: `dev${n}@silo.test`,
+      email: `dev${n}@marshmail.test`,
       displayName: `Dev ${n}`,
-      username: `dev${n}@silo.test`,
+      username: `dev${n}@marshmail.test`,
       position: session.accounts!.length,
       ...extra,
     };

@@ -20,7 +20,7 @@ const outline =
   "rounded-full border border-line px-4 py-1.5 font-medium text-primary hover:bg-hover disabled:opacity-60";
 const input = "rounded border border-line px-3 py-2";
 
-/** The server's minimum length of a Silo password (ChangePasswordInputBody). */
+/** The server's minimum length of a Marshmail password (ChangePasswordInputBody). */
 const MIN_PASSWORD = 10;
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
@@ -42,7 +42,7 @@ function Section({ title, hint, children }: { title: string; hint?: string; chil
 }
 
 /**
- * Settings → Security (mode local, plan 3.15): the Silo password, TOTP with backup
+ * Settings → Security (mode local, plan 3.15): the Marshmail password, TOTP with backup
  * codes, and the signed-in devices. In mode imap the tab is hidden and the URL explains why.
  */
 export function SecurityPanel() {

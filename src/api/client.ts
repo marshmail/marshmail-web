@@ -7,7 +7,7 @@ import type { paths } from "./schema";
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
 function tabId(): string {
-  const key = "silo.tabId";
+  const key = "marshmail.tabId";
   try {
     const existing = sessionStorage.getItem(key);
     if (existing) return existing;
@@ -20,18 +20,18 @@ function tabId(): string {
 }
 
 /**
- * Id of this browser tab, sent as X-Silo-Client. The server echoes it as `origin` in the events
+ * Id of this browser tab, sent as X-Marshmail-Client. The server echoes it as `origin` in the events
  * the request causes, so the tab can recognise its own changes (plan 5.4). It survives reloads
  * of the tab (sessionStorage) but differs between tabs.
  */
-export const clientId = `silo-web/${version}#${tabId()}`;
+export const clientId = `marshmail-web/${version}#${tabId()}`;
 
 const headers: Middleware = {
   onRequest({ request }) {
-    request.headers.set("X-Silo-Client", clientId);
+    request.headers.set("X-Marshmail-Client", clientId);
     const csrf = getCsrfToken();
     if (csrf && !SAFE_METHODS.has(request.method)) {
-      request.headers.set("X-Silo-CSRF", csrf);
+      request.headers.set("X-Marshmail-CSRF", csrf);
     }
     return request;
   },

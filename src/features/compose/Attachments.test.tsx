@@ -60,12 +60,12 @@ it("uploads a pasted picture inline and saves cid: in bodyHtml with the upload p
   expect(mail.state.calls.uploadInline).toEqual([true]);
   // The editor shows the upload itself; the server gets the cid it generated.
   expect(img).toHaveAttribute("src", "/api/v1/attachments/u_1?inline=1");
-  expect(img).toHaveAttribute("data-cid", "c1@silo");
+  expect(img).toHaveAttribute("data-cid", "c1@marshmail");
   await waitFor(() =>
     expect(mail.state.calls.putDraft.at(-1)).toMatchObject({ attachmentIds: ["u_1"] }),
   );
   const saved = mail.state.calls.putDraft.at(-1)!.bodyHtml;
-  expect(saved).toContain('src="cid:c1@silo"');
+  expect(saved).toContain('src="cid:c1@marshmail"');
   expect(saved).not.toContain("data-cid");
   // Inline pictures are not listed as attachments.
   expect(within(win).queryByRole("list", { name: "Attachments" })).toBeNull();
@@ -97,13 +97,13 @@ it("shows the cid: pictures of a draft from the server through their uploads", a
     size: 9,
     contentType: "image/png",
     inline: true,
-    cid: "logo@silo",
+    cid: "logo@marshmail",
     thumbnail: true,
   };
   const { user } = setup("/u/0/drafts", (m) => {
     m.state.uploads.set(inline.id, inline);
     m.addDraftThread(9, {
-      bodyHtml: '<p>Logo:</p><img src="cid:logo@silo" alt="logo.png">',
+      bodyHtml: '<p>Logo:</p><img src="cid:logo@marshmail" alt="logo.png">',
       attachments: [inline],
     });
   });
@@ -113,7 +113,7 @@ it("shows the cid: pictures of a draft from the server through their uploads", a
   await waitFor(() =>
     expect(body.querySelector("img")).toHaveAttribute("src", "/api/v1/attachments/u_77?inline=1"),
   );
-  expect(body.querySelector("img")).toHaveAttribute("data-cid", "logo@silo");
+  expect(body.querySelector("img")).toHaveAttribute("data-cid", "logo@marshmail");
   expect(within(win).queryByRole("list", { name: "Attachments" })).toBeNull();
 });
 
@@ -149,7 +149,7 @@ it("forward carries the original's attachments and reports what was left out", a
   // A picture shows its thumbnail (UploadInfo.thumbnail), other files the type icon.
   expect(list.querySelector('img[src="/api/v1/attachments/u_51/thumbnail?size=s"]')).not.toBeNull();
   await user.click(within(list).getByRole("button", { name: /raport\.pdf/ }));
-  await user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@silo.test,");
+  await user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@marshmail.test,");
   await waitFor(() =>
     expect(mail.state.calls.putDraft.at(-1)).toMatchObject({ attachmentIds: ["u_51"] }),
   );

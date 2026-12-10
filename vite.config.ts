@@ -31,13 +31,13 @@ export default defineConfig({
   ],
   server: {
     // Docker Desktop on Windows does not forward file events through a bind mount, so the dev
-    // stack (silo/docker-compose.dev.yml) sets VITE_USE_POLLING=1 to make HMR see host edits.
+    // stack (marshmail/docker-compose.dev.yml) sets VITE_USE_POLLING=1 to make HMR see host edits.
     watch: process.env.VITE_USE_POLLING ? { usePolling: true, interval: 500 } : undefined,
     proxy: {
       "/api": {
         target: process.env.VITE_API_PROXY ?? "http://localhost:8080",
-        // Keep the browser's Host: silo-server accepts an Origin equal to the served host, so
-        // the dev server and `vite preview` work on any port, not only on SILO_PUBLIC_URL.
+        // Keep the browser's Host: marshmail-server accepts an Origin equal to the served host, so
+        // the dev server and `vite preview` work on any port, not only on MARSHMAIL_PUBLIC_URL.
         changeOrigin: false,
       },
     },

@@ -2,7 +2,7 @@ import { ImapFlow } from "imapflow";
 import { e2eEnv, type DevAccount } from "./env";
 
 /**
- * A second IMAP client next to Silo, as Thunderbird would be (plan 7, Faza 3 DoD): the e2e tests
+ * A second IMAP client next to Marshmail, as Thunderbird would be (plan 7, Faza 3 DoD): the e2e tests
  * check the mail server's state with it and put test messages in place with APPEND.
  */
 export async function withImap<T>(
@@ -39,7 +39,7 @@ const NAMES: Record<Exclude<Role, "inbox">, string> = {
   drafts: "Drafts",
   archive: "Archive",
   trash: "Trash",
-  // Created by Silo on the first snooze; there is no SPECIAL-USE attribute for it.
+  // Created by Marshmail on the first snooze; there is no SPECIAL-USE attribute for it.
   snoozed: "Snoozed",
 };
 
@@ -153,7 +153,8 @@ export type TestAttachment = { filename: string; contentType: string; content: s
 
 /** An RFC 5322 message (CRLF) for APPEND. */
 export function rawMessage(m: TestMessage): string {
-  const id = m.messageId ?? `<e2e-${Date.now()}-${Math.random().toString(36).slice(2)}@silo.test>`;
+  const id =
+    m.messageId ?? `<e2e-${Date.now()}-${Math.random().toString(36).slice(2)}@marshmail.test>`;
   const head = [
     `From: ${m.from}`,
     `To: ${m.to}`,

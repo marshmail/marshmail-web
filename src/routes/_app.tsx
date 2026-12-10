@@ -117,7 +117,7 @@ function useNotificationNavigator() {
   }, [router]);
 }
 
-/** "Inbox (3) – dev1@silo.test – Silo": the active account of the tab (label.counts). */
+/** "Inbox (3) – dev1@marshmail.test – Marshmail": the active account of the tab (label.counts). */
 function useDocumentTitle() {
   const account = useActiveAccount();
   const locale = useLocale();

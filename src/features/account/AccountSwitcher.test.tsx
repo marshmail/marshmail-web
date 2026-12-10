@@ -39,7 +39,7 @@ describe("AccountSwitcher", () => {
       "4",
     );
     expect(await trigger()).toHaveAccessibleName(
-      "Account: dev1@silo.test, 4 unread in other accounts",
+      "Account: dev1@marshmail.test, 4 unread in other accounts",
     );
     // One GET /labels per account (['labels', accountId]).
     expect(new Set(mail.state.calls.labelsGet)).toEqual(new Set(["acc_1", "acc_2"]));
@@ -47,12 +47,12 @@ describe("AccountSwitcher", () => {
     const menu = await openMenu(user);
     const items = within(menu).getAllByRole("menuitemradio");
     expect(items.map((i) => i.getAttribute("aria-label"))).toEqual([
-      "dev1@silo.test, 1 unread",
-      "dev2@silo.test, 4 unread",
+      "dev1@marshmail.test, 1 unread",
+      "dev2@marshmail.test, 4 unread",
     ]);
     expect(items[0]).toHaveAttribute("aria-checked", "true");
     expect(within(menu).getByRole("menuitem", { name: /Add account/ })).toBeInTheDocument();
-    expect(document.title).toBe("Inbox (1) – dev1@silo.test – Silo");
+    expect(document.title).toBe("Inbox (1) – dev1@marshmail.test – Marshmail");
   });
 
   it("updates the count of the account named by label.counts, not only the active one", async () => {
@@ -66,26 +66,26 @@ describe("AccountSwitcher", () => {
     );
     await waitFor(() => expect(screen.getByTestId("switcher-badge")).toHaveTextContent("7"));
     // The active account's title is untouched by another account's counts.
-    expect(document.title).toBe("Inbox (1) – dev1@silo.test – Silo");
+    expect(document.title).toBe("Inbox (1) – dev1@marshmail.test – Marshmail");
     act(() =>
       FakeEventSource.latest().emit("label.counts", {
         accountId: "acc_1",
         labels: [{ id: "INBOX", threadsUnread: 3, threadsTotal: 5 }],
       }),
     );
-    await waitFor(() => expect(document.title).toBe("Inbox (3) – dev1@silo.test – Silo"));
+    await waitFor(() => expect(document.title).toBe("Inbox (3) – dev1@marshmail.test – Marshmail"));
   });
 
   it("switches to the chosen account keeping a system view and remembers it in the settings", async () => {
     const { mail, user, router } = setup("/u/0/starred");
     const menu = await openMenu(user);
-    await user.click(within(menu).getByRole("menuitemradio", { name: /^dev2@silo.test/ }));
+    await user.click(within(menu).getByRole("menuitemradio", { name: /^dev2@marshmail.test/ }));
     await waitFor(() => expect(router.state.location.pathname).toBe("/u/1/starred"));
     await waitFor(() => expect(mail.state.calls.settings).toEqual([{ activeAccountId: "acc_2" }]));
     // Now dev2 is active: the badge shows dev1's unread thread.
     await waitFor(async () =>
       expect(await trigger()).toHaveAccessibleName(
-        "Account: dev2@silo.test, 1 unread in other accounts",
+        "Account: dev2@marshmail.test, 1 unread in other accounts",
       ),
     );
   });
@@ -95,7 +95,7 @@ describe("AccountSwitcher", () => {
       mail.state.extraLabels.push(mail.makeLabel("l_praca", "Praca"));
     });
     const menu = await openMenu(user);
-    await user.click(within(menu).getByRole("menuitemradio", { name: /^dev2@silo.test/ }));
+    await user.click(within(menu).getByRole("menuitemradio", { name: /^dev2@marshmail.test/ }));
     await waitFor(() => expect(router.state.location.pathname).toBe("/u/1/inbox"));
   });
 
@@ -110,9 +110,9 @@ describe("AccountSwitcher", () => {
     await screen.findByRole("menu", { name: /^Account: / });
     await user.keyboard("{ArrowDown}");
     await waitFor(() =>
-      expect(screen.getByRole("menuitemradio", { name: /^dev2@silo.test/ }).matches(":focus")).toBe(
-        true,
-      ),
+      expect(
+        screen.getByRole("menuitemradio", { name: /^dev2@marshmail.test/ }).matches(":focus"),
+      ).toBe(true),
     );
     await user.keyboard("{Enter}");
     await waitFor(() => expect(router.state.location.pathname).toBe("/u/1/inbox"));
@@ -124,8 +124,8 @@ describe("AccountSwitcher", () => {
     });
     const menu = await openMenu(user);
     expect(
-      within(menu).getByRole("menuitemradio", { name: /^dev2@silo.test/ }),
-    ).toHaveAccessibleName("dev2@silo.test, 4 unread, Can't sign in to the mailbox");
+      within(menu).getByRole("menuitemradio", { name: /^dev2@marshmail.test/ }),
+    ).toHaveAccessibleName("dev2@marshmail.test, 4 unread, Can't sign in to the mailbox");
   });
 
   it("g 2 switches to the account with position 1 and remembers it", async () => {
@@ -178,7 +178,7 @@ describe("favicon badge", () => {
     await waitFor(() => expect(icon()).toBe("/icons/icon.svg"));
 
     let menu = await openMenu(user);
-    await user.click(within(menu).getByRole("menuitemradio", { name: /^dev2@silo.test/ }));
+    await user.click(within(menu).getByRole("menuitemradio", { name: /^dev2@marshmail.test/ }));
     await waitFor(() => expect(badge()).toBe("4"));
 
     menu = await openMenu(user);

@@ -22,7 +22,7 @@ import { inlinePreviewUrl } from "../../lib/inlineImages";
 import { sanitizePastedHtml } from "../../lib/pasteHtml";
 import { SandboxedHtml } from "../thread/SandboxedHtml";
 import { CollapsedQuote } from "./collapsedQuote";
-import { QUOTE_CLASS, VerbatimQuote, editorHtml } from "./verbatimQuote";
+import { LEGACY_QUOTE_CLASS, QUOTE_CLASS, VerbatimQuote, editorHtml } from "./verbatimQuote";
 
 type Props = {
   /** Id of the editable element (focus on open). */
@@ -69,16 +69,19 @@ const InlineImage = Image.extend({
   },
 });
 
-/** The signature block of the settings (div.silo-signature), kept as is. */
+/**
+ * The signature block of the settings (div.marshmail-signature), kept as is. Drafts saved before
+ * the rename carry div.silo-signature, so that is still recognised (and rewritten on save).
+ */
 const Signature = Node.create({
   name: "signature",
   group: "block",
   content: "block+",
   defining: true,
-  parseHTML: () => [{ tag: "div.silo-signature" }],
+  parseHTML: () => [{ tag: "div.marshmail-signature" }, { tag: "div.silo-signature" }],
   renderHTML: ({ HTMLAttributes }) => [
     "div",
-    mergeAttributes(HTMLAttributes, { class: "silo-signature" }),
+    mergeAttributes(HTMLAttributes, { class: "marshmail-signature" }),
     0,
   ],
 });
@@ -89,6 +92,17 @@ const QuoteSender = createContext("");
  * A verbatim quote in the editor: the quoted HTML in the sandboxed frame of the reader, on its
  * paper and with its image policy. A click in the frame selects the block.
  */
+/**
+ * Class of the element around the quote in the frame: the one it came with, since its scoped style
+ * sheets name it. A draft whose JSON predates the rename has no class stored but its sheets say
+ * silo_quote, so that class is added when they do.
+ */
+function frameQuoteClass({ cls = QUOTE_CLASS, html }: { cls?: string; html: string }): string {
+  return html.includes(LEGACY_QUOTE_CLASS) && cls !== LEGACY_QUOTE_CLASS
+    ? `${cls} ${LEGACY_QUOTE_CLASS}`
+    : cls;
+}
+
 function QuoteView({ node, editor, getPos }: ReactNodeViewProps) {
   const sender = useContext(QuoteSender);
   const select = () => {
@@ -105,7 +119,7 @@ function QuoteView({ node, editor, getPos }: ReactNodeViewProps) {
         html={node.attrs.html as string}
         title={t.quotedMessage}
         sender={sender}
-        wrapClass={QUOTE_CLASS}
+        wrapClass={frameQuoteClass(node.attrs as { cls?: string; html: string })}
         onSelect={select}
       />
     </NodeViewWrapper>

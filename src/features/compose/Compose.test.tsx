@@ -39,7 +39,7 @@ it("opens a compose window with c, creating the draft on the server", async () =
   const { mail, user } = setup();
   const win = await openCompose(user);
   expect(mail.state.calls.createDraft).toEqual([{ accountId: "acc_1" }]);
-  expect(within(win).getByText("Dev One <dev1@silo.test>")).toBeInTheDocument();
+  expect(within(win).getByText("Dev One <dev1@marshmail.test>")).toBeInTheDocument();
   // Focus on the first empty field.
   await waitFor(() => expect(within(win).getByRole("combobox", { name: "To" })).toHaveFocus());
   expect(within(win).getByRole("textbox", { name: "Message body" })).toBeInTheDocument();
@@ -167,10 +167,10 @@ it("a reply hides the quote behind ⋯, opens it on click and always sends it", 
 it("shows the quote of an HTML original as is, in a frame, and sends it unchanged", async () => {
   const { mail, user } = setup("/u/0/inbox/t_2");
   const original =
-    "<style>.silo_quote td{font-family:Arial}</style>" +
+    "<style>.marshmail_quote td{font-family:Arial}</style>" +
     '<table style="background:#f4f4f4"><tbody><tr><td style="color:#333">Order <b>#12</b></td>' +
     '<td><img src="https://shop.example/logo.png"></td></tr></tbody></table>';
-  const quote = `<blockquote class="silo_quote" style="margin:0 0 0 .8ex">${original}</blockquote>`;
+  const quote = `<blockquote class="marshmail_quote" style="margin:0 0 0 .8ex">${original}</blockquote>`;
   mail.state.replyExtra = { bodyHtml: `<p></p><p>On Mon, 2 Nov 2026, Ann wrote:</p>${quote}` };
   await screen.findByRole("heading", { name: "Temat 2" });
   await user.keyboard("r");
@@ -178,7 +178,7 @@ it("shows the quote of an HTML original as is, in a frame, and sends it unchange
   const frame = await within(win).findByTitle("Quoted message");
   // The sandbox of the reader: no scripts, remote images blocked until shown.
   expect(frame).toHaveAttribute("sandbox", expect.not.stringContaining("allow-scripts"));
-  expect(frame.getAttribute("srcdoc")).toContain(`<div class="silo_quote">${original}</div>`);
+  expect(frame.getAttribute("srcdoc")).toContain(`<div class="marshmail_quote">${original}</div>`);
   expect(frame.getAttribute("srcdoc")).toContain("img-src 'self' data:;");
   expect(within(win).getByText("External images are hidden.")).toBeInTheDocument();
   // Nothing of the quote is part of the editor's own DOM.
@@ -194,6 +194,24 @@ it("shows the quote of an HTML original as is, in a frame, and sends it unchange
   const sent = mail.state.calls.putDraft.at(-1)!.bodyHtml ?? "";
   expect(sent).toContain(quote);
   expect(sent).not.toContain("srcdoc");
+});
+
+it("shows the quote and the signature of a draft saved before the rename as such", async () => {
+  const { mail, user } = setup("/u/0/inbox/t_2");
+  const original = "<table><tbody><tr><td>Old</td></tr></tbody></table>";
+  mail.state.replyExtra = {
+    bodyHtml:
+      '<p></p><div class="silo-signature"><p>Pozdrawiam</p></div>' +
+      `<blockquote class="silo_quote">${original}</blockquote>`,
+  };
+  await screen.findByRole("heading", { name: "Temat 2" });
+  await user.keyboard("r");
+  const win = await screen.findByRole("region", { name: "Re: Temat 2" });
+  // The quote stays a verbatim block in its frame, wrapped in the class it came with.
+  const frame = await within(win).findByTitle("Quoted message");
+  expect(frame.getAttribute("srcdoc")).toContain(`<div class="silo_quote">${original}</div>`);
+  const body = within(win).getByRole("textbox", { name: "Message body" });
+  expect(body.querySelector(".marshmail-signature")).toHaveTextContent("Pozdrawiam");
 });
 
 it("sends no colours of the dark theme to the recipients", async () => {
@@ -290,7 +308,7 @@ it("uploads attachments with progress, attaches them on the next save and report
 it("sends, shows Cofnij and the undo reopens the window with the draft", async () => {
   const { mail, user } = setup();
   const win = await openCompose(user);
-  await user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@silo.test,");
+  await user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@marshmail.test,");
   await user.type(within(win).getByRole("textbox", { name: "Subject" }), "Cześć");
   await user.click(within(win).getByRole("button", { name: "Send" }));
 
@@ -299,21 +317,21 @@ it("sends, shows Cofnij and the undo reopens the window with the draft", async (
   // The last save went out before the send.
   expect(mail.state.calls.putDraft.at(-1)).toMatchObject({
     subject: "Cześć",
-    to: [{ email: "dev2@silo.test" }],
+    to: [{ email: "dev2@marshmail.test" }],
   });
   expect(mail.state.calls.send).toEqual(["d_1"]);
 
   await user.click(screen.getByRole("button", { name: "Undo" }));
   const again = await screen.findByRole("dialog", { name: "Cześć" });
   expect(mail.state.calls.cancel).toEqual(["ob_1"]);
-  expect(within(again).getByText("dev2@silo.test")).toBeInTheDocument();
+  expect(within(again).getByText("dev2@marshmail.test")).toBeInTheDocument();
   expect(await screen.findByText("Sending undone")).toBeInTheDocument();
 });
 
 it("says it is too late when the send is already in progress", async () => {
   const { mail, user } = setup();
   const win = await openCompose(user);
-  await user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@silo.test,");
+  await user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@marshmail.test,");
   await user.keyboard("{Control>}{Enter}{/Control}");
   await screen.findByText("Message sent");
   mail.state.outbound.get("ob_1")!.status = "sending";
@@ -332,7 +350,7 @@ it("shows send refusals in the window", async () => {
     limit: 25 * 1024 * 1024,
     size: 30 * 1024 * 1024,
   };
-  await user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@silo.test,");
+  await user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@marshmail.test,");
   await user.keyboard("{Control>}{Enter}{/Control}");
   expect(
     await within(win).findByText(
@@ -485,7 +503,7 @@ it("draft.updated from another tab shows the conflict bar", async () => {
       draftId: "d_1",
       accountId: "acc_1",
       version: 2,
-      source: "silo",
+      source: "marshmail",
       origin: "other-tab",
     }),
   );

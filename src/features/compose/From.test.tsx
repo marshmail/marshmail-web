@@ -44,7 +44,7 @@ it("creates the draft in the account of the URL and lists the accounts in Od", a
     within(from(win))
       .getAllByRole("option")
       .map((o) => o.textContent),
-  ).toEqual(["Dev One <dev1@silo.test>", "Dev 2 <dev2@silo.test>"]);
+  ).toEqual(["Dev One <dev1@marshmail.test>", "Dev 2 <dev2@marshmail.test>"]);
 });
 
 it("moves the draft to the chosen account and follows its new id in the same window", async () => {
@@ -64,7 +64,7 @@ it("moves the draft to the chosen account and follows its new id in the same win
   expect(screen.getByRole("dialog", { name: "Z drugiego" })).toBe(win);
   expect(within(win).getByRole("textbox", { name: "Subject" })).toHaveValue("Z drugiego");
 
-  await user.type(within(win).getByRole("combobox", { name: "To" }), "dev3@silo.test,");
+  await user.type(within(win).getByRole("combobox", { name: "To" }), "dev3@marshmail.test,");
   await user.keyboard("{Control>}{Enter}{/Control}");
   await waitFor(() => expect(mail.state.calls.send).toEqual(["d_2"]));
   expect(mail.state.calls.putDraft.at(-1)).toMatchObject({ id: "d_2" });
@@ -85,7 +85,7 @@ it("puts the old account back on 409 draft_account_locked", async () => {
   expect(
     await screen.findByText(/sent from the account of the original message/),
   ).toBeInTheDocument();
-  await waitFor(() => expect(within(win).getByText("Dev One <dev1@silo.test>")).toBeVisible());
+  await waitFor(() => expect(within(win).getByText("Dev One <dev1@marshmail.test>")).toBeVisible());
   // Locked now: no choice any more.
   expect(within(win).queryByRole("combobox", { name: "From" })).toBeNull();
   expect([...mail.state.drafts.keys()]).toEqual(["d_1"]);
@@ -97,7 +97,7 @@ it("hides Od for a reply", async () => {
   await user.keyboard("r");
   const win = await screen.findByRole("region", { name: "Re: Temat 2" });
   expect(within(win).queryByRole("combobox", { name: "From" })).toBeNull();
-  expect(within(win).getByText("Dev One <dev1@silo.test>")).toBeInTheDocument();
+  expect(within(win).getByText("Dev One <dev1@marshmail.test>")).toBeInTheDocument();
 });
 
 it("follows draft.updated with previousDraftId from another tab", async () => {
@@ -113,7 +113,7 @@ it("follows draft.updated with previousDraftId from another tab", async () => {
       draftId: "d_9",
       previousDraftId: "d_1",
       version: 2,
-      source: "silo",
+      source: "marshmail",
       origin: "another-tab",
     }),
   );

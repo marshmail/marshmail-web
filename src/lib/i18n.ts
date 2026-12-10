@@ -6,7 +6,7 @@ import { pl } from "./messages/pl";
 
 export type { Messages } from "./messages/en";
 
-/** UI languages of silo-web: the enum of settings.language (silo-server), English first. */
+/** UI languages of marshmail-web: the enum of settings.language (marshmail-server), English first. */
 export const LOCALES = ["en", "pl"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
@@ -19,7 +19,7 @@ const INTL: Record<Locale, string> = { en: "en-US", pl: "pl-PL" };
 const DATE_FNS: Record<Locale, DateFnsLocale> = { en: enUS, pl: plDates };
 
 /** The last language of this browser: the login screen uses it before there is a session. */
-export const LOCALE_STORAGE_KEY = "silo.language";
+export const LOCALE_STORAGE_KEY = "marshmail.language";
 
 export const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
 

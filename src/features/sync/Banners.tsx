@@ -9,11 +9,11 @@ import { providerOf, startOAuth } from "../account/oauth";
 import { toast } from "../../state/toasts";
 import { isInitialSync, progressPercent, useResync, useSyncStatus } from "./useSync";
 
-/** Silo itself unreachable: SSE, polling and /meta fail. */
+/** Marshmail itself unreachable: SSE, polling and /meta fail. */
 function OfflineBanner() {
   const connection = useConnection((s) => s.state);
   if (connection !== "offline") return null;
-  return <div className="bg-warn-bg px-4 py-2 text-warn-ink">{t.siloOffline}</div>;
+  return <div className="bg-warn-bg px-4 py-2 text-warn-ink">{t.marshmailOffline}</div>;
 }
 
 /** GET /events answered 429: too many streams (tabs) of the user; this tab polls instead. */

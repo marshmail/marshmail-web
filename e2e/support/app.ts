@@ -7,7 +7,7 @@ export async function login(page: Page, account: DevAccount): Promise<void> {
   await page.goto("/login");
   await page.getByLabel("Email address").fill(account.email);
   await page.getByLabel("Password").fill(account.password);
-  // The suite signs in often: the per-login throttle of silo-server (burst 8, one more every
+  // The suite signs in often: the per-login throttle of marshmail-server (burst 8, one more every
   // 15 s) may answer 429; wait as the page says and try again.
   const throttled = page.getByRole("alert").filter({ hasText: /Too many sign-in attempts/ });
   for (let attempt = 0; attempt < 4; attempt++) {
@@ -52,7 +52,7 @@ export async function rowIndex(row: Locator): Promise<number> {
   return Number(await row.getAttribute("aria-rowindex"));
 }
 
-/** `docker compose -f silo/docker-compose.dev.yml <args>` (the dev stack of the e2e run). */
+/** `docker compose -f marshmail/docker-compose.dev.yml <args>` (the dev stack of the e2e run). */
 export function compose(...args: string[]): string {
   const env = e2eEnv();
   return execFileSync("docker", ["compose", "-f", env.composeFile, ...args], {

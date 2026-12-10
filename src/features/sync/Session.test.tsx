@@ -12,7 +12,7 @@ import { createMockMail } from "../../test/mockMail";
 import { renderApp } from "../../test/renderApp";
 import { versionConfig } from "./version";
 
-/** Version banner (plan 2.4), SSE session.expired, stream.limit and 429 (limits of silo-server). */
+/** Version banner (plan 2.4), SSE session.expired, stream.limit and 429 (limits of marshmail-server). */
 
 const server = setupServer();
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
@@ -46,7 +46,7 @@ describe("compareVersions", () => {
 });
 
 describe("version banner", () => {
-  it("asks for a reload when this silo-web is older than minWebVersion", async () => {
+  it("asks for a reload when this marshmail-web is older than minWebVersion", async () => {
     let reloads = 0;
     versionConfig.appVersion = "0.3.0";
     versionConfig.reload = () => void (reloads += 1);
@@ -107,7 +107,7 @@ describe("stream.limit", () => {
     const es = FakeEventSource.latest();
     act(() => es.emit("stream.limit", { retryAfter: 30 }));
     expect(es.readyState).toBe(2);
-    expect(await screen.findByText(/Too many Silo tabs are open/)).toBeInTheDocument();
+    expect(await screen.findByText(/Too many Marshmail tabs are open/)).toBeInTheDocument();
     await waitFor(() => expect(polls).toBeGreaterThan(2));
     expect(useConnection.getState()).toMatchObject({ state: "polling", tooManyStreams: true });
   });

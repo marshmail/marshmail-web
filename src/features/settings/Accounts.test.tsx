@@ -38,7 +38,7 @@ async function openDialog(user: ReturnType<typeof userEvent.setup>) {
 async function emailStep(
   user: ReturnType<typeof userEvent.setup>,
   dialog: HTMLElement,
-  email = "dev2@silo.test",
+  email = "dev2@marshmail.test",
 ) {
   await user.type(within(dialog).getByLabelText("Email address"), email);
   await user.type(within(dialog).getByLabelText("Password"), "devpass2");
@@ -51,14 +51,14 @@ describe("Add account", () => {
     const dialog = await openDialog(user);
     await emailStep(user, dialog);
     expect(await within(dialog).findByText("Settings found: default server")).toBeInTheDocument();
-    expect(mail.state.calls.discover).toEqual(["dev2@silo.test"]);
+    expect(mail.state.calls.discover).toEqual(["dev2@marshmail.test"]);
 
     // Found: the advanced section is collapsed; the instance allows only its own server.
     const advanced = within(dialog).getByRole("button", { name: /Advanced/ });
     expect(advanced).toHaveAttribute("aria-expanded", "false");
     await user.click(advanced);
     const host = within(dialog).getByRole("textbox", { name: "IMAP (incoming): Server" });
-    expect(host).toHaveValue("mail.silo.test");
+    expect(host).toHaveValue("mail.marshmail.test");
     expect(host).toHaveAttribute("readonly");
 
     await user.click(within(dialog).getByRole("button", { name: "Test connection" }));
@@ -70,16 +70,16 @@ describe("Add account", () => {
         .map((li) => li.getAttribute("aria-label")),
     ).toEqual(["Connection, passed", "TLS, passed", "Sign-in, passed"]);
     expect(mail.state.calls.accountTest).toEqual([
-      { email: "dev2@silo.test", password: "devpass2", username: "dev2@silo.test" },
+      { email: "dev2@marshmail.test", password: "devpass2", username: "dev2@marshmail.test" },
     ]);
 
     await user.click(within(dialog).getByRole("button", { name: "Add" }));
     await waitFor(() => expect(router.state.location.pathname).toBe("/u/1/inbox"));
     expect(mail.state.calls.accountCreate).toEqual([
-      { email: "dev2@silo.test", password: "devpass2", username: "dev2@silo.test" },
+      { email: "dev2@marshmail.test", password: "devpass2", username: "dev2@marshmail.test" },
     ]);
     expect(screen.queryByRole("dialog", { name: "Add account" })).toBeNull();
-    expect(await screen.findByText("Account dev2@silo.test added.")).toBeInTheDocument();
+    expect(await screen.findByText("Account dev2@marshmail.test added.")).toBeInTheDocument();
   });
 
   it("opens the advanced settings when nothing was found and sends custom hosts", async () => {
@@ -224,7 +224,9 @@ describe("OAuth", () => {
       await screen.findByText("Account connected by signing in with the provider."),
     ).toBeInTheDocument();
     await waitFor(() => expect(router.state.location.search).toEqual({}));
-    expect(await screen.findByRole("listitem", { name: "dev2@silo.test" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("listitem", { name: "dev2@marshmail.test" }),
+    ).toBeInTheDocument();
   });
 
   it("re-authorizes an OAuth account after auth_failed, from the list and the banner", async () => {
@@ -232,7 +234,7 @@ describe("OAuth", () => {
       m.state.oauthProviders = ["google"];
       m.addAccount(2, { authType: "xoauth2", provider: "gmail", state: "auth_failed" });
     });
-    const row = await screen.findByRole("listitem", { name: "dev2@silo.test" });
+    const row = await screen.findByRole("listitem", { name: "dev2@marshmail.test" });
     expect(within(row).getByText("OAuth")).toBeInTheDocument();
     expect(within(row).queryByRole("button", { name: "Change password" })).toBeNull();
     await user.click(within(row).getByRole("button", { name: "Sign in again" }));
@@ -241,7 +243,7 @@ describe("OAuth", () => {
       { provider: "google", returnTo: "/u/1/settings/accounts", accountId: "acc_2" },
     ]);
 
-    const banner = await screen.findByText(/The authorization of dev2@silo.test expired/);
+    const banner = await screen.findByText(/The authorization of dev2@marshmail.test expired/);
     await user.click(within(banner.parentElement!).getByRole("button", { name: "Sign in again" }));
     await waitFor(() => expect(mail.state.calls.oauthStart).toHaveLength(2));
   });
@@ -250,9 +252,12 @@ describe("OAuth", () => {
 describe("account list", () => {
   it("changes the password of a password account", async () => {
     const { mail, user } = setup();
-    const row = await screen.findByRole("listitem", { name: "dev1@silo.test" });
+    const row = await screen.findByRole("listitem", { name: "dev1@marshmail.test" });
     await user.click(within(row).getByRole("button", { name: "Change password" }));
-    await user.type(within(row).getByLabelText("New password for dev1@silo.test"), "nowe-haslo");
+    await user.type(
+      within(row).getByLabelText("New password for dev1@marshmail.test"),
+      "nowe-haslo",
+    );
     await user.click(within(row).getByRole("button", { name: "Save password" }));
     await waitFor(() =>
       expect(mail.state.calls.accountPatch).toEqual([{ id: "acc_1", password: "nowe-haslo" }]),
@@ -264,15 +269,15 @@ describe("account list", () => {
     const { mail, user, router } = setup("/u/1/settings/accounts", (m) => {
       m.addAccount(2);
     });
-    const row = await screen.findByRole("listitem", { name: "dev2@silo.test" });
+    const row = await screen.findByRole("listitem", { name: "dev2@marshmail.test" });
     await user.click(within(row).getByRole("button", { name: "Remove account" }));
     const confirm = await screen.findByRole("alertdialog", {
-      name: "Remove the account dev2@silo.test from Silo?",
+      name: "Remove the account dev2@marshmail.test from Marshmail?",
     });
     await user.click(within(confirm).getByRole("button", { name: "Remove account" }));
     await waitFor(() => expect(mail.state.calls.accountDelete).toEqual(["acc_2"]));
     await waitFor(() => expect(router.state.location.pathname).toBe("/u/0/settings/accounts"));
-    expect(screen.queryByRole("listitem", { name: "dev2@silo.test" })).toBeNull();
+    expect(screen.queryByRole("listitem", { name: "dev2@marshmail.test" })).toBeNull();
   });
 
   it("links the password banner of an account to its settings", async () => {
@@ -291,7 +296,7 @@ describe("backup and dead operations", () => {
     expect(section).toHaveTextContent("scripts/backup.sh metadata");
     expect(within(section).getByRole("link")).toHaveAttribute(
       "href",
-      "https://github.com/silopost/silo/blob/main/docs/admin/backup.md",
+      "https://github.com/marshmail/marshmail/blob/main/docs/admin/backup.md",
     );
   });
 
@@ -300,7 +305,7 @@ describe("backup and dead operations", () => {
       m.state.deadOps = 2;
       m.session.user.isAdmin = true;
     });
-    const row = await screen.findByRole("listitem", { name: "dev1@silo.test" });
+    const row = await screen.findByRole("listitem", { name: "dev1@marshmail.test" });
     expect(await within(row).findByText(/Failed operations: 2/)).toBeInTheDocument();
     await user.click(within(row).getByRole("link", { name: "See in Administration" }));
     await waitFor(() => expect(router.state.location.pathname).toBe("/u/0/admin/jobs"));
@@ -311,7 +316,7 @@ describe("backup and dead operations", () => {
     setup("/u/0/settings/accounts", (m) => {
       m.state.deadOps = 1;
     });
-    const row = await screen.findByRole("listitem", { name: "dev1@silo.test" });
+    const row = await screen.findByRole("listitem", { name: "dev1@marshmail.test" });
     expect(await within(row).findByText(/Failed operations: 1/)).toBeInTheDocument();
     expect(within(row).queryByRole("link")).not.toBeInTheDocument();
   });

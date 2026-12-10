@@ -33,7 +33,7 @@ describe("usePrefs.readingPane", () => {
       usePrefs.getState().setReadingPane("vertical");
       usePrefs.getState().setPaneSize("vertical", 0.3);
     });
-    const stored = JSON.parse(localStorage.getItem("silo.prefs") ?? "{}");
+    const stored = JSON.parse(localStorage.getItem("marshmail.prefs") ?? "{}");
     expect(stored.state).toMatchObject({
       readingPane: "vertical",
       paneSizes: { vertical: 0.3, horizontal: DEFAULT_PANE_SIZES.horizontal },

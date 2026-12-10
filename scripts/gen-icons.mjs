@@ -1,5 +1,5 @@
 // Rasterises the brand icon public/icons/icon.svg (the hexagonal isometric mark; its source of
-// truth is silo/docs/brand-icon.svg, the same artwork without the root width/height) into the PNG icons of silo-web.
+// truth is marshmail/docs/brand-icon.svg, the same artwork without the root width/height) into the PNG icons of marshmail-web.
 // Uses @resvg/resvg-js (devDependency, prebuilt Rust renderer, no native toolchain needed) so
 // the PNGs match the SVG exactly. Run `npm run gen:icons` after changing icon.svg; the output
 // is committed.

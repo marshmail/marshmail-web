@@ -26,7 +26,7 @@ test("a started reply marks the row as Draft until it is discarded; the favicon 
     to: dev2.email,
     subject,
     text: "Odpowiesz później?",
-    messageId: `<e2e-draft-marker-${Date.now()}@silo.test>`,
+    messageId: `<e2e-draft-marker-${Date.now()}@marshmail.test>`,
   });
 
   await login(page, dev2);

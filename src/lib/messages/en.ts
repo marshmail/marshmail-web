@@ -11,8 +11,8 @@ const n2 = (n: number, one: string, other: string) =>
  * (messages/pl.ts) is derived from this object, so a missing key is a compile error.
  */
 export const en = {
-  appName: "Silo",
-  appDescription: "Silo email",
+  appName: "Marshmail",
+  appDescription: "Marshmail email",
   inboxTitle: "Inbox",
   loading: "Loading…",
   retry: "Retry",
@@ -20,7 +20,7 @@ export const en = {
   cancel: "Cancel",
   undo: "Undo",
   genericError: "Something went wrong. Try again.",
-  serverUnreachable: "Can't connect to the Silo server.",
+  serverUnreachable: "Can't connect to the Marshmail server.",
 
   /** date-fns patterns of lib/format.ts. */
   dateFormats: {
@@ -35,7 +35,7 @@ export const en = {
   // login
   loginTitle: "Sign in",
   loginSubtitle: "Use the address and password of your mailbox",
-  serverVersion: (version: string) => `Silo · server ${version}`,
+  serverVersion: (version: string) => `Marshmail · server ${version}`,
   email: "Email address",
   password: "Password",
   signIn: "Sign in",
@@ -46,7 +46,7 @@ export const en = {
       ? `Too many sign-in attempts. Try again in ${seconds} s.`
       : "Too many sign-in attempts. Try again later.",
   login: {
-    localTitle: "Sign in to Silo",
+    localTitle: "Sign in to Marshmail",
     invalidLocal: "Wrong email, password or code.",
     codeTitle: "2-Step Verification",
     codeHint: "Enter the 6-digit code from your authenticator app.",
@@ -61,7 +61,7 @@ export const en = {
 
   // shell
   mainMenu: "Main menu",
-  homeLink: "Silo home",
+  homeLink: "Marshmail home",
   compose: "Compose",
   more: "More",
   less: "Less",
@@ -131,7 +131,7 @@ export const en = {
   signOut: "Sign out",
   shortcuts: "Keyboard shortcuts",
   noAccount: "This account doesn't exist.",
-  noAccountsYet: "You don't have a mail account in Silo yet",
+  noAccountsYet: "You don't have a mail account in Marshmail yet",
   noAccountsHint: "Add a mailbox to see your mail here.",
   unknownLabel: "Label not found.",
 
@@ -148,7 +148,7 @@ export const en = {
     `Syncing the mailbox: ${done} of ${total} messages · Search may be incomplete`,
   initialSyncLabel: "Mailbox sync progress",
   mailServerOffline: (host: string) => `Can't connect to the mail server (${host}).`,
-  siloOffline: "Can't connect to Silo. Retrying…",
+  marshmailOffline: "Can't connect to Marshmail. Retrying…",
   retryNow: "Retry now",
   pendingSync: "Waiting to sync with the server",
 
@@ -431,7 +431,8 @@ export const en = {
     invalidTimezone: "Unknown time zone.",
     language: "Language",
     theme: "Theme",
-    themeHint: "Colours of Silo on this and your other browsers. Messages keep their own colours.",
+    themeHint:
+      "Colours of Marshmail on this and your other browsers. Messages keep their own colours.",
     themes: {
       default: "Default",
       dark: "Dark",
@@ -454,9 +455,10 @@ export const en = {
     shortcutsOn: "Keyboard shortcuts on",
     conversationView: "Conversation view",
     desktopNotifications: "Desktop notifications",
-    desktopNotificationsHint: "New messages in the Inbox while the Silo tab is in the background",
+    desktopNotificationsHint:
+      "New messages in the Inbox while the Marshmail tab is in the background",
     notificationsDenied:
-      "The browser blocks notifications for Silo. Allow them in the site settings.",
+      "The browser blocks notifications for Marshmail. Allow them in the site settings.",
     notificationsUnsupported: "This browser doesn't support notifications.",
     trustedSenders: "Trusted image senders",
     trustedSendersHint:
@@ -469,7 +471,7 @@ export const en = {
   security: {
     unavailable: "Not available in this mode. You sign in with your mailbox password.",
     passwordTitle: "Change password",
-    passwordHint: "Your Silo password. Other signed-in devices will be signed out.",
+    passwordHint: "Your Marshmail password. Other signed-in devices will be signed out.",
     currentPassword: "Current password",
     newPassword: "New password",
     repeatPassword: "Confirm new password",
@@ -479,7 +481,7 @@ export const en = {
     savePassword: "Change password",
     passwordChanged: "Password changed. Other sessions were signed out.",
     totpTitle: "2-Step Verification (TOTP)",
-    totpHint: "When you sign in, Silo will ask for a code from your authenticator app.",
+    totpHint: "When you sign in, Marshmail will ask for a code from your authenticator app.",
     totpOn: "On",
     totpOff: "Off",
     totpEnable: "Turn on 2-Step Verification",
@@ -504,7 +506,7 @@ export const en = {
     confirm: "Confirm",
     backupTitle: "Backup codes",
     backupHint:
-      "Keep them somewhere safe. Each one works once when you don't have your phone. Silo won't show them again.",
+      "Keep them somewhere safe. Each one works once when you don't have your phone. Marshmail won't show them again.",
     backupList: "List of backup codes",
     copy: "Copy",
     copied: "Copied to the clipboard.",
@@ -513,7 +515,7 @@ export const en = {
     saved: "I saved the codes",
     done: "Done",
     sessionsTitle: "Signed-in devices",
-    sessionsHint: "Sessions of your Silo account in browsers and apps.",
+    sessionsHint: "Sessions of your Marshmail account in browsers and apps.",
     device: "Device",
     ip: "IP address",
     lastSeen: "Last activity",
@@ -532,7 +534,7 @@ export const en = {
     title: "Administration",
     tabs: { users: "Users", accounts: "Accounts", jobs: "Jobs" },
     forbidden: "Access denied",
-    forbiddenHint: "This page is only for Silo administrators.",
+    forbiddenHint: "This page is only for Marshmail administrators.",
     yes: "yes",
     no: "no",
     // users
@@ -551,14 +553,14 @@ export const en = {
     displayName: "Display name (optional)",
     makeAdmin: "Administrator",
     password: "Password (optional)",
-    passwordHint: "Empty: Silo generates a temporary password.",
+    passwordHint: "Empty: Marshmail generates a temporary password.",
     create: "Add",
     userExists: "A user with this address already exists.",
     invalidUser: "Check the email address and password (at least 10 characters).",
     userCreated: (email: string) => `User ${email} added.`,
     tempTitle: "Temporary password",
     tempHint: (email: string) =>
-      `Give it to ${email} over a secure channel. Silo won't show it again.`,
+      `Give it to ${email} over a secure channel. Marshmail won't show it again.`,
     tempLabel: "Temporary password",
     disable: "Block",
     enable: "Unblock",
@@ -579,7 +581,7 @@ export const en = {
     remove: "Delete",
     removeTitle: (email: string) => `Delete the user ${email}?`,
     removeBody:
-      "Silo deletes the user, their accounts and everything it stores for them. The mailboxes on the mail servers stay untouched.",
+      "Marshmail deletes the user, their accounts and everything it stores for them. The mailboxes on the mail servers stay untouched.",
     removeConfirm: (email: string) => `Type ${email} to confirm`,
     removed: (email: string) => `User ${email} deleted.`,
     saved: "Saved.",
@@ -647,8 +649,8 @@ export const en = {
     invalidParent:
       "A label can't be nested under itself, under one of its sublabels or outside the labels of this account.",
     keywordsUnsupported:
-      "Labels are stored only in Silo – other mail programs won't see them and they need a Silo backup",
-    localOnly: "Label only in Silo – other mail programs don't see it.",
+      "Labels are stored only in Marshmail – other mail programs won't see them and they need a Marshmail backup",
+    localOnly: "Label only in Marshmail – other mail programs don't see it.",
     partial: (folders: string) => `Only local in the folder ${folders}.`,
     counts: (total: number, unread: number) =>
       `${n2(total, "conversation", "conversations")}, ${num(unread)} unread`,
@@ -708,11 +710,11 @@ export const en = {
     title: "Accounts",
     keywords: "Labels as IMAP keywords",
     keywordsYes: "supported",
-    keywordsNo: "not supported – labels only in Silo",
+    keywordsNo: "not supported – labels only in Marshmail",
     rebuild: "Rebuild cache",
     rebuildTitle: (email: string) => `Rebuild the cache of ${email}?`,
     rebuildBody:
-      "Silo deletes its local copy of this account's messages and fetches it again from the server. Labels, filters and settings stay. This may take a while.",
+      "Marshmail deletes its local copy of this account's messages and fetches it again from the server. Labels, filters and settings stay. This may take a while.",
     rebuildStarted: "Cache rebuild started.",
     rebuildBlocked:
       "The cache can't be rebuilt now: messages are waiting to be sent or changes to be saved on the server. Try again in a moment.",
@@ -721,9 +723,9 @@ export const en = {
     deadOpsAdmin: "See in Administration",
     backupTitle: "Backup",
     backupText:
-      "Silo's data – labels, snoozes, filters, drafts and settings – goes into the metadata backup. The messages themselves are on the IMAP server and Silo fetches them again after a restore.",
+      "Marshmail's data – labels, snoozes, filters, drafts and settings – goes into the metadata backup. The messages themselves are on the IMAP server and Marshmail fetches them again after a restore.",
     backupAdmin:
-      "The Silo administrator makes backups with scripts/backup.sh metadata (metadata) or scripts/backup.sh full (the whole database).",
+      "The Marshmail administrator makes backups with scripts/backup.sh metadata (metadata) or scripts/backup.sh full (the whole database).",
     backupLink: "Backup guide (docs/admin/backup.md)",
     add: "Add account",
     oauth: "OAuth",
@@ -733,9 +735,9 @@ export const en = {
     savePassword: "Save password",
     passwordSaved: "Password saved.",
     remove: "Remove account",
-    removeTitle: (email: string) => `Remove the account ${email} from Silo?`,
+    removeTitle: (email: string) => `Remove the account ${email} from Marshmail?`,
     removeBody:
-      "Silo deletes the account and everything it stores for it (the message copy, labels and filters). The mailbox on the mail server stays untouched.",
+      "Marshmail deletes the account and everything it stores for it (the message copy, labels and filters). The mailbox on the mail server stays untouched.",
     removed: (email: string) => `Account ${email} removed.`,
     states: {
       connecting: "Connecting",
@@ -787,7 +789,7 @@ export const en = {
     tlsModes: { implicit: "SSL/TLS", starttls: "STARTTLS", none: "none" },
     tlsNone: "Without encryption the password and mail travel the network as plain text.",
     username: "Username",
-    hostsFixed: "This Silo instance connects only to its own mail server.",
+    hostsFixed: "This Marshmail instance connects only to its own mail server.",
     appPasswordHint:
       "If the account has 2-Step Verification, use an app password generated at your mail provider.",
     test: "Test connection",
@@ -822,7 +824,7 @@ export const en = {
     errors: {
       account_limit_reached: "This user has reached the account limit.",
       account_exists: "This account is already added.",
-      custom_servers_disabled: "This Silo instance doesn't allow other mail servers.",
+      custom_servers_disabled: "This Marshmail instance doesn't allow other mail servers.",
       host_not_allowed: "This server address isn't allowed.",
       validation_failed: "Check what you entered.",
       account_test_failed: "The connection test failed – check the steps below.",
@@ -838,7 +840,8 @@ export const en = {
       oauth_no_email: "The provider didn't give the account's email address.",
       oauth_account_mismatch: "You signed in to a different account than the one to renew.",
       account_limit_reached: "This user has reached the account limit.",
-      account_test_failed: "Silo couldn't connect to the mailbox despite the successful sign-in.",
+      account_test_failed:
+        "Marshmail couldn't connect to the mailbox despite the successful sign-in.",
     } as Record<string, string>,
     unknown: "Couldn't connect the account by signing in with the provider.",
   },
@@ -849,7 +852,7 @@ export const en = {
     reload: "Refresh",
   },
   tooManyTabs:
-    "Too many Silo tabs are open – this tab checks for changes every few seconds instead of live. Close the tabs you don't use.",
+    "Too many Marshmail tabs are open – this tab checks for changes every few seconds instead of live. Close the tabs you don't use.",
   rateLimitedToast: (seconds?: number) =>
     seconds
       ? `Too many requests. Try again in ${seconds} s.`

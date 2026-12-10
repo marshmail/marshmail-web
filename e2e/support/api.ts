@@ -2,7 +2,7 @@ import { request, type APIRequestContext } from "@playwright/test";
 import { e2eEnv, type DevAccount } from "./env";
 
 /**
- * Direct calls to silo-server for setup and cleanup that the UI does not need to show: a bearer
+ * Direct calls to marshmail-server for setup and cleanup that the UI does not need to show: a bearer
  * session (ADR 0007, no CSRF/Origin), signed out again at the end. The tests themselves act
  * through the UI.
  */
@@ -21,7 +21,7 @@ export async function withApi<T>(
       },
     });
   let res = await signIn();
-  // The per-login throttle of silo-server (429 with Retry-After): wait and try again.
+  // The per-login throttle of marshmail-server (429 with Retry-After): wait and try again.
   for (let attempt = 0; res.status() === 429 && attempt < 3; attempt++) {
     const secs = Number(res.headers()["retry-after"] ?? 15);
     await new Promise((r) => setTimeout(r, (secs + 1) * 1000));

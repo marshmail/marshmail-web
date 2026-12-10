@@ -41,7 +41,7 @@ export function BackupCodesDialog({ codes, onClose }: { codes: string[]; onClose
             </button>
             <button
               type="button"
-              onClick={() => downloadText("silo-kody-zapasowe.txt", `${text}\n`)}
+              onClick={() => downloadText("marshmail-kody-zapasowe.txt", `${text}\n`)}
               className="rounded-full border border-line px-4 py-1.5 font-medium text-primary hover:bg-hover"
             >
               {t.security.download}

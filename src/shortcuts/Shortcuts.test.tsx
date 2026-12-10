@@ -50,7 +50,7 @@ const secondAccount = (mail: Mail) => {
   mail.session.accounts!.push({
     ...mail.session.accounts![0]!,
     id: "acc_2",
-    email: "dev2@silo.test",
+    email: "dev2@marshmail.test",
     position: 1,
   });
 };
@@ -373,7 +373,7 @@ const CASES: Case[] = [
       await screen.findByRole("grid");
       await c.user.keyboard("c");
       const win = await screen.findByRole("dialog", { name: "New message" });
-      await c.user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@silo.test,");
+      await c.user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@marshmail.test,");
       // In a field: the compose window handles it.
       await c.user.keyboard("{Control>}{Enter}{/Control}");
       await waitFor(() => expect(c.mail.state.calls.send).toEqual(["d_1"]));
@@ -478,7 +478,7 @@ describe("shortcuts do not fire while typing", () => {
 
     await c.user.keyboard("c");
     win = await screen.findByRole("dialog", { name: "New message" });
-    await c.user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@silo.test,");
+    await c.user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@marshmail.test,");
     act(() => within(win).getByRole("textbox", { name: "Message body" }).focus());
     await c.user.keyboard("{Control>}{Enter}{/Control}");
     await waitFor(() => expect(c.mail.state.calls.send).toHaveLength(1));
@@ -500,7 +500,7 @@ describe("keyboardShortcutsEnabled", () => {
 
     await c.user.click(screen.getByRole("button", { name: "Compose" }));
     const win = await screen.findByRole("dialog", { name: "New message" });
-    await c.user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@silo.test,");
+    await c.user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@marshmail.test,");
     await c.user.keyboard("{Control>}{Enter}{/Control}");
     await waitFor(() => expect(c.mail.state.calls.send).toHaveLength(1));
   });

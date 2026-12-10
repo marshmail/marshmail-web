@@ -3,7 +3,7 @@ import { AccountsPanel } from "../features/settings/AccountsPanel";
 
 /**
  * ?add opens "Dodaj konto"; ?oauth=ok&accountId= / ?oauth=error&code= is where the OAuth
- * callback of silo-server sends the browser back (returnTo).
+ * callback of marshmail-server sends the browser back (returnTo).
  */
 export type AccountsSearch = {
   add?: boolean;

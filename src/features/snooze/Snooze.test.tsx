@@ -180,7 +180,7 @@ it("thread.updated carries snoozedUntil into the cached rows", async () => {
 it("Zaplanowane lists scheduled messages; Anuluj wysyłkę reopens the draft", async () => {
   const { mail, user } = setup("/u/0/scheduled", (m) => {
     const draftId = m.addDraftThread(7, {
-      to: [{ name: "", email: "dev2@silo.test" }],
+      to: [{ name: "", email: "dev2@marshmail.test" }],
     });
     const th = m.state.threads.find((x) => x.id === "t_7")!;
     th.labelIds = ["SCHEDULED"];
@@ -194,7 +194,7 @@ it("Zaplanowane lists scheduled messages; Anuluj wysyłkę reopens the draft", a
 
   await user.click(within(r).getByRole("button", { name: "Cancel send" }));
   const win = await screen.findByRole("dialog", { name: "Szkic 7" });
-  expect(within(win).getByText("dev2@silo.test")).toBeInTheDocument();
+  expect(within(win).getByText("dev2@marshmail.test")).toBeInTheDocument();
   expect(mail.state.calls.cancel).toEqual(["ob_9"]);
   expect(await screen.findByText("Send cancelled")).toBeInTheDocument();
 });
@@ -204,7 +204,7 @@ it("schedules a send from compose with a server time; Cofnij cancels it", async 
   await screen.findByRole("grid");
   await user.keyboard("c");
   const win = await screen.findByRole("dialog", { name: "New message" });
-  await user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@silo.test,");
+  await user.type(within(win).getByRole("combobox", { name: "To" }), "dev2@marshmail.test,");
   await user.type(within(win).getByRole("textbox", { name: "Subject" }), "Plan");
   await user.click(within(win).getByRole("button", { name: "More send options" }));
 

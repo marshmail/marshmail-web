@@ -50,7 +50,7 @@ export class FakeUploadXhr {
   private async run(body: FormData) {
     // Encode the multipart body by hand: neither jsdom's nor Node's FormData survives the trip
     // through msw with a jsdom File (text files are enough for tests).
-    const boundary = "----silo-test-boundary";
+    const boundary = "----marshmail-test-boundary";
     let encoded = "";
     let total = 0;
     const crlf = "\r\n";

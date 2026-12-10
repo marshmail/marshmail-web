@@ -1,12 +1,12 @@
 /**
- * Web app manifest of silo-web (vite-plugin-pwa writes it as manifest.webmanifest). Colours
+ * Web app manifest of marshmail-web (vite-plugin-pwa writes it as manifest.webmanifest). Colours
  * follow the light theme (src/styles/theme.css: surface and primary). The manifest is one static
  * file for every user, so it is in English, the default language (ADR 0015).
  */
 export const manifest = {
-  name: "Silo",
-  short_name: "Silo",
-  description: "Silo email",
+  name: "Marshmail",
+  short_name: "Marshmail",
+  description: "Marshmail email",
   lang: "en",
   start_url: "/",
   scope: "/",

@@ -20,17 +20,17 @@ afterEach(() => {
 });
 afterAll(() => server.close());
 
-it("sends X-Silo-Client on every request and no CSRF header for GET", async () => {
+it("sends X-Marshmail-Client on every request and no CSRF header for GET", async () => {
   setCsrfToken("tok");
   await api.GET("/meta");
-  expect(clientId.startsWith(`silo-web/${version}#`)).toBe(true);
-  expect(seen[0]?.headers.get("x-silo-client")).toBe(clientId);
-  expect(seen[0]?.headers.has("x-silo-csrf")).toBe(false);
+  expect(clientId.startsWith(`marshmail-web/${version}#`)).toBe(true);
+  expect(seen[0]?.headers.get("x-marshmail-client")).toBe(clientId);
+  expect(seen[0]?.headers.has("x-marshmail-csrf")).toBe(false);
 });
 
-it("adds X-Silo-CSRF to mutating requests when a token is set", async () => {
+it("adds X-Marshmail-CSRF to mutating requests when a token is set", async () => {
   setCsrfToken("tok");
   // /meta has no mutating operation in the schema, so bypass typing with a raw fetch.
   await api.request("POST" as never, "/meta" as never);
-  expect(seen[0]?.headers.get("x-silo-csrf")).toBe("tok");
+  expect(seen[0]?.headers.get("x-marshmail-csrf")).toBe("tok");
 });
