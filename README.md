@@ -415,7 +415,7 @@ totpCode}` again (the password stays in component state only). Every `401` shows
 ### PWA and offline
 
 `vite-plugin-pwa` with `injectManifest` and `src/sw.ts`: `manifest.webmanifest` (Silo, standalone,
-icons 192/512, maskable, SVG; the PNGs are rasterised from `public/icons/icon.svg` by
+icons 192/512, maskable, SVG; the PNGs are rasterised from `public/icons/icon.svg` (`silo/docs/brand-icon.svg` without the root `width`/`height`) by
 `npm run gen:icons`) and a precache of the build with `index.html` for every SPA route (never
 `/api/*`). The runtime cache `silo-api-v1` is `NetworkFirst` with a 3 s timeout, 200 entries and 7
 days, for `GET /threads`, `/threads/{id}`, `/labels` and `/messages/{id}/html` only

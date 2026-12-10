@@ -1,11 +1,11 @@
-// Rasterises the brand icon public/icons/icon.svg (the source of truth: a hand-drawn vector of
-// the open envelope from silo/docs/brand-icon-reference.png) into the PNG icons of silo-web.
+// Rasterises the brand icon public/icons/icon.svg (the hexagonal isometric mark; its source of
+// truth is silo/docs/brand-icon.svg, the same artwork without the root width/height) into the PNG icons of silo-web.
 // Uses @resvg/resvg-js (devDependency, prebuilt Rust renderer, no native toolchain needed) so
 // the PNGs match the SVG exactly. Run `npm run gen:icons` after changing icon.svg; the output
 // is committed.
-//   icon-192.png, icon-512.png  purpose "any": transparent background, small margin
-//   icon-maskable-512.png       white full-bleed square, icon at 66 % so it stays in the 80 % safe circle
-//   apple-touch-icon.png        180 px on white (iOS ignores transparency and rounds itself)
+//   icon-192.png, icon-512.png  purpose "any": transparent background, mark at full size (it has its own margin)
+//   icon-maskable-512.png       white full-bleed square, icon at 74 % so it stays in the 80 % safe circle (the mark reaches 0.456 of its box from the centre)
+//   apple-touch-icon.png        180 px on white (iOS ignores transparency and rounds itself), icon at 84 %
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,8 +24,8 @@ function render(size, scale, background) {
   return new Resvg(svg).render().asPng();
 }
 
-writeFileSync(resolve(dir, "icon-192.png"), render(192, 0.94));
-writeFileSync(resolve(dir, "icon-512.png"), render(512, 0.94));
-writeFileSync(resolve(dir, "icon-maskable-512.png"), render(512, 0.66, "#ffffff"));
-writeFileSync(resolve(dir, "apple-touch-icon.png"), render(180, 0.8, "#ffffff"));
+writeFileSync(resolve(dir, "icon-192.png"), render(192, 1));
+writeFileSync(resolve(dir, "icon-512.png"), render(512, 1));
+writeFileSync(resolve(dir, "icon-maskable-512.png"), render(512, 0.74, "#ffffff"));
+writeFileSync(resolve(dir, "apple-touch-icon.png"), render(180, 0.84, "#ffffff"));
 console.log(`icons written to ${dir}`);

@@ -47,8 +47,8 @@ describe("favicon badge", () => {
   });
 
   it("uses public/icons/icon.svg as the default base icon", () => {
-    expect(faviconSvg(0)).toContain('viewBox="0 0 1024 1024"');
-    expect(faviconSvg(3)).toContain("#F52522");
+    expect(faviconSvg(0)).toContain('viewBox="0 0 882 882"');
+    expect(faviconSvg(3)).toContain("#6D5EF5");
   });
 });
 
