@@ -53,6 +53,22 @@ it("opens compose from the Utwórz button", async () => {
   expect(mail.state.calls.createDraft).toHaveLength(1);
 });
 
+it("Esc closes a window that has just opened, before its first field takes focus", async () => {
+  const { user } = setup();
+  await screen.findByRole("grid");
+  // The first empty field is focused in the next animation frame: hold that frame back.
+  const raf = vi.spyOn(window, "requestAnimationFrame").mockImplementation(() => 0);
+  try {
+    await user.click(screen.getByRole("button", { name: "Compose" }));
+    const win = await screen.findByRole("dialog", { name: "New message" });
+    expect(win).toHaveFocus();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  } finally {
+    raf.mockRestore();
+  }
+});
+
 it("autosaves after 2 s of idle time with the version and takes the new one", async () => {
   vi.useFakeTimers({ shouldAdvanceTime: true });
   const mail = createMockMail();

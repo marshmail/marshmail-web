@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -132,6 +133,17 @@ export function ComposeFrame({
   const conflict = state.conflict || remoteVersion > state.version;
   const title = form.subject || t.newMessage;
 
+  // The window takes focus as soon as it opens, so that its keys (Esc, Ctrl+Enter) work at once:
+  // the field below is focused only in the next frame, and only once the draft is loaded.
+  const entered = useRef(false);
+  useLayoutEffect(() => {
+    if (entered.current || collapsed) return;
+    entered.current = true;
+    const section = sectionRef.current;
+    if (section && !section.contains(document.activeElement))
+      section.focus({ preventScroll: true });
+  }, [collapsed]);
+
   // Focus the first empty field once the draft is there (plan 6.7).
   const focused = useRef(false);
   useEffect(() => {
@@ -177,6 +189,7 @@ export function ComposeFrame({
       role={role}
       aria-modal={role === "dialog" ? "false" : undefined}
       aria-label={title}
+      tabIndex={-1}
       onKeyDown={onKeyDown}
       onBlur={(e) => {
         // Leaving the window saves (plan 3.8 step 1).
@@ -196,7 +209,7 @@ export function ComposeFrame({
         e.preventDefault();
         session.addFiles(Array.from(e.dataTransfer.files));
       }}
-      className={`flex flex-col overflow-hidden bg-panel ${className}`}
+      className={`flex flex-col overflow-hidden bg-panel outline-none ${className}`}
     >
       {header(title, session)}
       {!collapsed && (
