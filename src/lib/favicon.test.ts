@@ -36,10 +36,12 @@ describe("favicon badge", () => {
       expect(nested.getAttribute("viewBox")).toBe("0 0 1024 1024");
       expect(nested.getAttribute("width")).toBe("32");
       expect(root.querySelector("text")!.textContent).toBe(text);
-      // Large as in Gmail: about two thirds of the height, the full width for 99+.
-      const badge = root.querySelectorAll("rect")[1]!;
-      expect(Number(badge.getAttribute("height"))).toBeGreaterThanOrEqual(20);
-      if (text === "99+") expect(badge.getAttribute("width")).toBe("32");
+      // White, in the bottom right corner as in Gmail; the full width for 99+ (edge inset 0.5).
+      const badge = root.querySelector("rect")!;
+      expect(badge.getAttribute("fill")).toBe("#ffffff");
+      expect(Number(badge.getAttribute("y")) + Number(badge.getAttribute("height"))).toBe(31.5);
+      expect(Number(badge.getAttribute("x")) + Number(badge.getAttribute("width"))).toBe(31.5);
+      if (text === "99+") expect(badge.getAttribute("width")).toBe("31");
       const href = faviconHref(n, BASE)!;
       expect(href.startsWith("data:image/svg+xml")).toBe(true);
       expect(decodeURIComponent(href.slice(href.indexOf(",") + 1))).toBe(svg);

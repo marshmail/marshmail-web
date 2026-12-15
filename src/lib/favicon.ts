@@ -1,5 +1,5 @@
-// Unread count on the favicon of the tab, as in Gmail: a large red badge with the number of unread
-// threads in Inbox over the top right of the brand icon (public/icons/icon.svg). The badge is drawn
+// Unread count on the favicon of the tab, as in Gmail: a white badge with the number of unread
+// threads in Inbox over the bottom right of the brand icon (public/icons/icon.svg). The badge is drawn
 // in a 32×32 box so that it stays legible at 16 and 32 px. Its colours are fixed: a favicon is an
 // image outside the page, the theme tokens (CSS custom properties) do not reach it.
 import baseIcon from "../../public/icons/icon.svg?raw";
@@ -10,10 +10,11 @@ export function badgeText(count: number): string | null {
   return count > 99 ? "99+" : String(Math.floor(count));
 }
 
-const BADGE_FILL = "#c5221f";
-const BADGE_INK = "#ffffff";
-const BADGE_H = 22;
-const FONT = 20;
+const BADGE_FILL = "#ffffff";
+const BADGE_EDGE = "#9aa0a6";
+const BADGE_INK = "#202124";
+const BADGE_H = 20;
+const FONT = 17;
 
 /**
  * The favicon SVG for an unread count: the base icon with the badge, or the base icon unchanged
@@ -24,17 +25,17 @@ export function faviconSvg(count: number, base: string = baseIcon): string {
   if (!text) return base;
   // The base icon fills the 32×32 box as a nested <svg> (it keeps its own viewBox).
   const inner = base.replace(/^[\s\S]*?<svg\b/, '<svg x="0" y="0" width="32" height="32"');
-  const w = text.length === 1 ? BADGE_H : text.length === 2 ? 30 : 32;
+  const w = text.length === 1 ? BADGE_H : text.length === 2 ? 26 : 32;
   const x = 32 - w;
+  const y = 32 - BADGE_H;
   // "99+" is squeezed into the badge whatever the width of the font's glyphs.
-  const fit = text.length > 2 ? ` textLength="${w - 3}" lengthAdjust="spacingAndGlyphs"` : "";
+  const fit = text.length > 2 ? ` textLength="${w - 4}" lengthAdjust="spacingAndGlyphs"` : "";
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">` +
     inner.trim() +
-    // A white outline separates the badge from the icon under it.
-    `<rect x="${x - 1.5}" y="-1.5" width="${w + 3}" height="${BADGE_H + 3}" rx="${(BADGE_H + 3) / 2}" fill="${BADGE_INK}"/>` +
-    `<rect x="${x}" y="0" width="${w}" height="${BADGE_H}" rx="${BADGE_H / 2}" fill="${BADGE_FILL}"/>` +
-    `<text x="${x + w / 2}" y="${BADGE_H / 2 + FONT * 0.36}" text-anchor="middle" fill="${BADGE_INK}" ` +
+    // Bottom right, white with dark digits and a thin grey edge, as in Gmail.
+    `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${BADGE_H - 1}" rx="${BADGE_H / 2 - 0.5}" fill="${BADGE_FILL}" stroke="${BADGE_EDGE}"/>` +
+    `<text x="${x + w / 2}" y="${y + BADGE_H / 2 + FONT * 0.36}" text-anchor="middle" fill="${BADGE_INK}" ` +
     `font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${FONT}"${fit}>${text}</text>` +
     `</svg>`
   );
