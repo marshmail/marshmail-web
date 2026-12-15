@@ -5,7 +5,7 @@ single-page app and PWA in React 19, TypeScript (strict), Vite and Tailwind CSS 
 [`marshmail-server`](https://github.com/marshmail/marshmail-server) through `/api/v1/*`.
 
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v0.10.0-informational.svg)](https://github.com/marshmail/marshmail-web/releases)
+[![Release](https://img.shields.io/badge/release-v0.10.1-informational.svg)](https://github.com/marshmail/marshmail-web/releases)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-339933.svg)](.nvmrc)
 [![CI](https://github.com/marshmail/marshmail-web/actions/workflows/ci.yml/badge.svg)](https://github.com/marshmail/marshmail-web/actions/workflows/ci.yml)
 
@@ -73,7 +73,7 @@ that server's disk. The overview, the Gmail comparison and the deployment stack 
 | [`marshmail-web`](https://github.com/marshmail/marshmail-web) (this one) | AGPL-3.0 | React/TypeScript web client and PWA                                 |
 | [`marshmail-mobile`](https://github.com/marshmail/marshmail-mobile)      | AGPL-3.0 | React Native/Expo Android client                                    |
 
-`marshmail-web` 0.10.0 requires `marshmail-server` 0.12.0 or newer (see the
+`marshmail-web` 0.10.1 requires `marshmail-server` 0.12.0 or newer (see the
 [compatibility matrix](https://github.com/marshmail/marshmail/blob/main/docs/compat-matrix.md)): the rename
 from Silopost changed the names in the API contract (headers, cookies), so older servers do not work with
 it. Its API types are generated from `marshmail-server` `v0.12.0`.
@@ -596,7 +596,7 @@ out `marshmail-server` at that ref, regenerates the schema and fails on any diff
 
 ## Status and roadmap
 
-`marshmail-web` 0.10.0 covers the 1.0 scope of the web client and is verified by the unit tests and the
+`marshmail-web` 0.10.1 covers the 1.0 scope of the web client and is verified by the unit tests and the
 Playwright suite above. Known gaps:
 
 - No folder role mapping UI (`PUT /accounts/{id}/folders` exists on the server).
