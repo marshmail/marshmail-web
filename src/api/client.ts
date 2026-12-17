@@ -39,13 +39,15 @@ const headers: Middleware = {
 
 /**
  * One handler for 429 rate_limited (limits per IP, discovery per user): a snackbar with the
- * time from Retry-After. Sign-in shows its own message, the event stream falls back to polling.
+ * time from Retry-After. Sign-in shows its own message, the event stream falls back to polling, and
+ * the background "seen" call stays silent.
  */
 const rateLimit: Middleware = {
   onResponse({ request, response }) {
     if (response.status !== 429) return;
     const path = new URL(request.url).pathname;
     if (path.endsWith("/api/v1/session") || path.includes("/api/v1/events")) return;
+    if (path.endsWith("/api/v1/devices/seen")) return;
     const header = response.headers.get("Retry-After");
     showRateLimited(header && /^\d+$/.test(header) ? Number(header) : undefined);
   },

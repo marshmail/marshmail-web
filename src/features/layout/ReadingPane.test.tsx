@@ -104,7 +104,7 @@ describe("vertical split", () => {
   it("gives the keys to the thread while the focus is in its pane; Esc closes it", async () => {
     const { user, router } = setup("/u/0/inbox/t_1", "vertical");
     const heading = await screen.findByRole("heading", { name: "Temat 1" });
-    await row("Temat 5");
+    await row("Temat 3");
     // A click on the thread's text focuses its pane.
     await user.click(heading);
     await user.keyboard("j");

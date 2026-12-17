@@ -11,6 +11,7 @@ import { useActiveAccount } from "../features/account";
 import { ComposeDock } from "../features/compose/ComposeDock";
 import { LeftNav } from "../features/nav/LeftNav";
 import { setNotificationNavigator } from "../features/notifications/desktop";
+import { useMarkSeen } from "../features/notifications/useMarkSeen";
 import { Banners } from "../features/sync/Banners";
 import { VersionBanner } from "../features/sync/VersionBanner";
 import { Snackbar } from "../features/toasts/Snackbar";
@@ -146,6 +147,7 @@ function AppLayout() {
   useDocumentTitle();
   useGlobalShortcuts();
   useSessionAfterOffline();
+  useMarkSeen();
 
   return (
     <div className="flex h-full flex-col bg-surface">

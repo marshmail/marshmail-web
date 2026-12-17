@@ -188,6 +188,8 @@ export function createMockMail() {
     /** Label counts of accounts other than acc_1: accountId → label id → counts. */
     accountCounts: {} as Record<string, Record<string, { unread: number; total: number }>>,
     calls: {
+      /** POST /devices/seen: one entry per call. */
+      seen: [] as true[],
       labelsGet: [] as string[],
       discover: [] as string[],
       accountTest: [] as ConnectionParams[],
@@ -490,6 +492,10 @@ export function createMockMail() {
       }
       state.loggedIn = true;
       return HttpResponse.json(session);
+    }),
+    http.post("*/api/v1/devices/seen", () => {
+      state.calls.seen.push(true);
+      return new HttpResponse(null, { status: 204 });
     }),
     http.delete("*/api/v1/session", () => {
       state.loggedIn = false;
